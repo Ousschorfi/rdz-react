@@ -1,0 +1,247 @@
+/* INTRO */
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-text p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.about-intro img {
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* MISSIONS */
+.missions-section {
+  background: #fafaf8;
+  padding: 60px 40px;
+}
+
+.missions-header {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+}
+
+.missions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mission-item {
+  padding: 24px 28px;
+  border-bottom: 1px solid #e8e5df;
+  border-right: 1px solid #e8e5df;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mission-item:nth-child(2n) {
+  border-right: none;
+}
+
+.mission-item:hover {
+  background: #f0ede7;
+}
+
+.mission-item h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mission-item p {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.7;
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.arrow-icon {
+  color: var(--red);
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+/* FAQ */
+.faq-section {
+  background: var(--navy);
+  padding: 80px 40px;
+}
+
+.faq-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.faq-header h5 {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.faq-header h2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.faq-header p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.faq-q {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  gap: 20px;
+}
+
+.faq-q i {
+  color: var(--red);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding-bottom: 20px;
+}
+
+.faq-a p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.faq-cta {
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* TEAM */
+.team-section {
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.team-card {
+  background: #fff;
+  padding: 24px 20px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.team-card:hover {
+  border-color: var(--red);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.team-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.team-card p {
+  font-size: 12px;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.manager-card {
+  background: var(--navy);
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px;
+}
+
+.manager-card h4 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: #fff;
+}
+
+.manager-card p {
+  color: var(--red);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    padding: 48px 20px;
+  }
+
+  .missions-section {
+    padding: 48px 20px;
+  }
+
+  .missions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-item {
+    border-right: 1px solid #e8e5df;
+  }
+
+  .faq-section {
+    padding: 60px 20px;
+  }
+
+  .team-section {
+    padding: 60px 20px;
+  }
+}

@@ -1,0 +1,114 @@
+import { useState } from 'react';
+import { translations, FAQ_DATA, MISSIONS } from '../data/data';
+import './AboutPage.css';
+
+const TEAM = [
+  { name: 'Idir Mustapha', role: { en: 'Head of Quality Control', fr: 'Responsable Contrôle Qualité' } },
+  { name: 'Amri Ali', role: { en: 'Head of Production', fr: 'Responsable Production' } },
+  { name: 'Slimanou Karim', role: { en: 'Administrative & Financial Director', fr: 'Directeur Administratif et Financier' } },
+  { name: 'Reffas Saïd', role: { en: 'Head of Supply', fr: 'Responsable Approvisionnement' } },
+  { name: 'Harat Safia', role: { en: 'Secretary', fr: 'Secrétaire' } },
+  { name: 'Belkadi Mohamed', role: { en: 'HRM', fr: 'Ressources Humaines' } },
+  { name: 'Henni Mahrez', role: { en: 'Head of Graphic Design & Development', fr: 'Responsable Design & Développement' } },
+  { name: 'Boualem Thameur', role: { en: 'Head of Maintenance', fr: 'Responsable Maintenance' } },
+  { name: 'Benaziz Redouane', role: { en: 'Team Leader', fr: "Chef d'équipe" } },
+  { name: 'Sekkal Mahieddine', role: { en: 'Team Leader', fr: "Chef d'équipe" } },
+  { name: 'Nedjari Mohamed Amine', role: { en: 'Team Leader', fr: "Chef d'équipe" } },
+  { name: 'Barket Mounir', role: { en: 'Team Leader', fr: "Chef d'équipe" } },
+];
+
+function AboutPage({ setPage, lang }) {
+  const [openMission, setOpenMission] = useState(null);
+  const [openFaq, setOpenFaq] = useState(null);
+  const t = translations[lang].about;
+  const missions = MISSIONS[lang];
+  const faqs = FAQ_DATA[lang];
+
+  return (
+    <>
+      <div className="inner-hero">
+        <img src="images/about_banner.webp" alt="About banner"
+          onError={e => { e.target.style.background = '#0d1f4e'; }} />
+        <div className="inner-hero-text">
+          <h2>{t.heroTitle}</h2>
+          <div className="breadcrumb">{t.breadcrumb}</div>
+        </div>
+      </div>
+
+      <div className="about-intro">
+        <div className="about-text">
+          <span className="section-label">{t.storyLabel}</span>
+          <h2 className="section-title">{t.storyTitle}</h2>
+          <p>{t.storyP1}</p>
+          <p>{t.storyP2}</p>
+          <button className="btn-primary" onClick={() => setPage('contact')}>{t.storyBtn}</button>
+        </div>
+        <img src="images/hero_can_2.webp" alt="RDZ Can"
+          onError={e => { e.target.style.display = 'none'; }} />
+      </div>
+
+      <div className="missions-section">
+        <div className="missions-header">
+          <span className="section-label">{t.missionsLabel}</span>
+          <h2 className="section-title">{t.missionsTitle}</h2>
+        </div>
+        <div className="missions-grid">
+          {missions.map((m, i) => (
+            <div key={i}
+              className={`mission-item ${openMission === i ? 'open' : ''}`}
+              onClick={() => setOpenMission(openMission === i ? null : i)}>
+              <h4>
+                <span className="arrow-icon">{openMission === i ? '▼' : '▶'}</span>
+                {m.title}
+              </h4>
+              {openMission === i && <p>{m.desc}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="faq-section">
+        <div className="faq-inner">
+          <div className="faq-header">
+            <h5>{t.faqLabel}</h5>
+            <h2>{t.faqTitle}</h2>
+            <p>{t.faqSub}</p>
+          </div>
+          {faqs.map((f, i) => (
+            <div key={i}
+              className={`faq-item ${openFaq === i ? 'open' : ''}`}
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+              <div className="faq-q">
+                <span>{f.q}</span>
+                <i className={`bi ${openFaq === i ? 'bi-dash-circle' : 'bi-plus-circle'}`} />
+              </div>
+              <div className="faq-a"><p>{f.a}</p></div>
+            </div>
+          ))}
+          <div className="faq-cta">
+            <button className="btn-primary" onClick={() => setPage('contact')}>{t.faqBtn}</button>
+          </div>
+        </div>
+      </div>
+
+      <div className="team-section">
+        <span className="section-label">{t.teamLabel}</span>
+        <h2 className="section-title">{t.teamTitle}</h2>
+        <div className="team-grid">
+          <div className="team-card manager-card">
+            <h4>Djebbar Mohamed</h4>
+            <p>{t.managerTitle}</p>
+          </div>
+          {TEAM.map((member, i) => (
+            <div key={i} className="team-card">
+              <h4>{member.name}</h4>
+              <p>{member.role[lang]}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default AboutPage;
