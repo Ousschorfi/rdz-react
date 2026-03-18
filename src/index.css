@@ -519,4 +519,27 @@ a.modal-btn-secondary {
   opacity: 1 !important;
   visibility: visible !important;
 }
+/* =====================
+   DECORATIVE ELEMENTS
+   ===================== */
+
+/* Floating dots decoration */
+.deco-dots {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(circle, var(--red) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Diagonal line decoration */
+.deco-line {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--red), transparent);
+  opacity: 0.3;
+  pointer-events: none;
+}
 

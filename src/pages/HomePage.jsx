@@ -1,12 +1,48 @@
+import { useEffect, useRef } from 'react';
 import { translations } from '../data/data';
 import './HomePage.css';
 
 function HomePage({ setPage, lang }) {
   const t = translations[lang].home;
+  const canRef = useRef(null);
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!canRef.current || !heroRef.current) return;
+      const heroHeight = heroRef.current.offsetHeight;
+      const scrollY = window.scrollY;
+      const progress = Math.min(scrollY / heroHeight, 1);
+      const rotation = progress * 360;
+      const scale = 1 + progress * 0.08;
+      const translateY = progress * -30;
+      canRef.current.style.transform =
+        `rotate(${rotation}deg) scale(${scale}) translateY(${translateY}px)`;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
-        <div className="hero">
+              {/* HERO */}
+            <div className="hero" ref={heroRef}>
+
+              {/* Dot grid top-left */}
+              <div className="deco deco-dots-tl" />
+
+              {/* Dot grid bottom-center */}
+              <div className="deco deco-dots-bc" />
+
+              {/* Vertical accent lines right */}
+              <div className="deco deco-line-r1" />
+              <div className="deco deco-line-r2" />
+
+              {/* Corner bracket top-left */}
+              <div className="deco deco-corner-tl" />
+
+              {/* Corner bracket bottom-right */}
+        <div className="deco deco-corner-br" />
           <div className="hero-inner">
             <div className="hero-text">
 
@@ -59,12 +95,16 @@ function HomePage({ setPage, lang }) {
         </div>
 
       <div className="why-section">
+                {/* Dot grid decoration */}
+        <div className="why-deco-dots" />
+
         <div className="why-inner">
           <span className="section-label">{t.whyLabel}</span>
           <h2 className="section-title">{t.whyTitle}</h2>
           <div className="why-grid">
-            {t.cards.map(card => (
+            {t.cards.map((card, i) => (
               <div key={card.title} className="why-card">
+                <div className="why-card-number">0{i + 1}</div>
                 <h3>{card.title}</h3>
                 <p>{card.desc}</p>
               </div>
@@ -72,10 +112,7 @@ function HomePage({ setPage, lang }) {
           </div>
           <p className="why-cta">
             {t.whyCta}{' '}
-            <strong
-              style={{ cursor: 'pointer', color: 'var(--red)' }}
-              onClick={() => setPage('contact')}
-            >
+            <strong style={{ cursor: 'pointer', color: 'var(--red)' }} onClick={() => setPage('contact')}>
               {t.whyCtaLink}
             </strong>
           </p>

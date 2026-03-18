@@ -245,3 +245,19 @@
     padding: 60px 20px;
   }
 }
+.about-text::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: -10px;
+  font-family: var(--font-display);
+  font-size: 120px;
+  color: rgba(13, 31, 78, 0.05);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-text {
+  position: relative;
+}
