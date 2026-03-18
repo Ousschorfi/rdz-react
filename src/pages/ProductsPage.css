@@ -30,7 +30,11 @@
   top: 90px;
   max-height: calc(100vh - 120px);
   overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
+  scrollbar-color: var(--red) transparent;
 }
 
 .filter-top {
@@ -103,6 +107,29 @@
 .filter-label input {
   accent-color: var(--red);
   cursor: pointer;
+}
+/* Webkit scrollbar styling */
+.filter-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.filter-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.filter-sidebar::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border-radius: 4px;
+}
+
+.filter-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #a93226;
+}
+
+/* Dark mode scrollbar */
+[data-theme="dark"] .filter-sidebar {
+  background: var(--sidebar-bg);
+  scrollbar-color: var(--red) #1e1e1e;
 }
 
 /* PRODUCTS CONTENT */

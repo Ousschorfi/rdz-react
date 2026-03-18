@@ -43,8 +43,8 @@ function HomePage({ setPage, lang }) {
 
               {/* Corner bracket bottom-right */}
         <div className="deco deco-corner-br" />
-          <div className="hero-inner">
-            <div className="hero-text">
+          <div dir='ltr' className="hero-inner">
+            <div dir='ltr' className="hero-text">
 
               <div className="hero-badge">
                 <span></span>
@@ -121,7 +121,7 @@ function HomePage({ setPage, lang }) {
 
       <div className="products-strip">
         <h4>{t.productsStrip}</h4>
-        <div className="products-row">
+        <div dir='ltr' className="products-row">
           {['01', '02', '03', '04', '05'].map(n => (
             <img
               key={n}
