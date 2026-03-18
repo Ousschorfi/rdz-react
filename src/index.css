@@ -500,3 +500,23 @@ a.modal-btn-secondary {
 [data-theme="dark"] #root {
   background: #1a1a1a;
 }
+
+/* Move reCAPTCHA badge to the left */
+.grecaptcha-badge {
+  left: 14px !important;
+  right: auto !important;
+}
+/* Hide reCAPTCHA badge by default */
+.grecaptcha-badge {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.3s, visibility 0.3s !important;
+  left: 14px !important;
+  right: auto !important;
+}
+
+.grecaptcha-badge:hover {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+

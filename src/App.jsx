@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollTop from './components/ScrollTop';
+import FloatingContact from './components/FloatingContact';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProcessPage from './pages/ProcessPage';
@@ -55,6 +56,7 @@ function App() {
       {pages[page]}
       <Footer setPage={setPage} lang={lang} />
       <ScrollTop />
+      <FloatingContact lang={lang} />
     </div>
   );
 }

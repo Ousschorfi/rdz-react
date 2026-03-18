@@ -132,21 +132,41 @@ function ContactPage({ lang }) {
               </div>
 
               {/* reCAPTCHA v3 notice */}
-              <p className="recaptcha-notice">
-                {lang === 'ar'
-                  ? 'هذا الموقع محمي بـ reCAPTCHA من Google.'
-                  : lang === 'fr'
-                  ? 'Ce site est protégé par reCAPTCHA de Google.'
-                  : 'This site is protected by reCAPTCHA from Google.'}
-                {' '}
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
-                  {lang === 'ar' ? 'الخصوصية' : lang === 'fr' ? 'Confidentialité' : 'Privacy'}
-                </a>
-                {' · '}
-                <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">
-                  {lang === 'ar' ? 'الشروط' : lang === 'fr' ? 'Conditions' : 'Terms'}
-                </a>
-              </p>
+              <div className="recaptcha-notice">
+                <img
+                  src="https://www.gstatic.com/recaptcha/api2/logo_48.png"
+                  alt="reCAPTCHA"
+                  className="recaptcha-logo"
+                  onClick={() => {
+                    const badge = document.querySelector('.grecaptcha-badge');
+                    if (badge) {
+                      const isVisible = badge.style.opacity === '1';
+                      badge.style.opacity = isVisible ? '0' : '1';
+                      badge.style.visibility = isVisible ? 'hidden' : 'visible';
+                    }
+                  }}
+                  style={{ cursor: 'pointer' }}
+                  title="Show reCAPTCHA"
+                />
+                <div className="recaptcha-text">
+                  <span>
+                    {lang === 'ar'
+                      ? 'هذا الموقع محمي بـ reCAPTCHA من Google.'
+                      : lang === 'fr'
+                      ? 'Ce site est protégé par reCAPTCHA de Google.'
+                      : 'This site is protected by reCAPTCHA.'}
+                  </span>
+                  <span>
+                    <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+                      {lang === 'ar' ? 'الخصوصية' : lang === 'fr' ? 'Confidentialité' : 'Privacy'}
+                    </a>
+                    {' · '}
+                    <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">
+                      {lang === 'ar' ? 'الشروط' : lang === 'fr' ? 'Conditions' : 'Terms'}
+                    </a>
+                  </span>
+                </div>
+              </div>
 
               <button type="submit" className="btn-primary" disabled={submitting}>
                 {submitting
