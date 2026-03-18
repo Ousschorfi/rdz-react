@@ -1,10 +1,20 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { PRODUCTS_DATA, translations } from '../data/data';
 import './ProductsPage.css';
 
 function Modal({ product, lang, onClose, setPage }) {
   const imgRef = useRef(null);
   const wrapRef = useRef(null);
+
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (product) {
+      window.addEventListener('keydown', handleKey);
+    }
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [product]);
 
   if (!product) return null;
 
@@ -50,34 +60,34 @@ function Modal({ product, lang, onClose, setPage }) {
             <h2>{product.name}</h2>
             <div className="modal-specs">
               <div className="modal-spec">
-                <span className="spec-label">{lang === 'fr' ? 'Diamètre' : 'Diameter'}</span>
+                <span className="spec-label">{lang === 'fr' ? 'Diamètre' : lang === 'ar' ? 'القطر' : 'Diameter'}</span>
                 <span className="spec-value">{product.diameter} mm</span>
               </div>
               <div className="modal-spec">
-                <span className="spec-label">{lang === 'fr' ? 'Hauteur' : 'Height'}</span>
+                <span className="spec-label">{lang === 'fr' ? 'Hauteur' : lang === 'ar' ? 'الارتفاع' : 'Height'}</span>
                 <span className="spec-value">{product.height} mm</span>
               </div>
               <div className="modal-spec">
-                <span className="spec-label">{lang === 'fr' ? 'Forme' : 'Shape'}</span>
+                <span className="spec-label">{lang === 'fr' ? 'Forme' : lang === 'ar' ? 'الشكل' : 'Shape'}</span>
                 <span className="spec-value">{shapeName}</span>
               </div>
               <div className="modal-spec">
-                <span className="spec-label">{lang === 'fr' ? 'Matériau' : 'Material'}</span>
-                <span className="spec-value">{lang === 'fr' ? 'Aluminium monobloc' : 'Monobloc Aluminum'}</span>
+                <span className="spec-label">{lang === 'fr' ? 'Matériau' : lang === 'ar' ? 'المادة' : 'Material'}</span>
+                <span className="spec-value">{lang === 'fr' ? 'Aluminium monobloc' : lang === 'ar' ? 'ألومنيوم أحادي' : 'Monobloc Aluminum'}</span>
               </div>
             </div>
             <div className="modal-actions">
               <button className="modal-btn-primary" onClick={() => { setPage('contact'); onClose(); }}>
-                {lang === 'fr' ? 'Commander maintenant' : 'Order Now'}
+                {lang === 'fr' ? 'Commander maintenant' : lang === 'ar' ? 'اطلب الآن' : 'Order Now'}
               </button>
               <a
                 className="modal-btn-secondary"
-                                href={product.pdf}
-                                target="_blank"
-                                rel="noreferrer"
-                              >
+                href={product.pdf}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <i className="bi bi-file-earmark-pdf" />
-                {lang === 'fr' ? 'Voir les détails' : 'View Details'}
+                {lang === 'fr' ? 'Voir les détails' : lang === 'ar' ? 'عرض التفاصيل' : 'View Details'}
               </a>
             </div>
           </div>

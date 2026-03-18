@@ -49,7 +49,6 @@ function App() {
     contact: <ContactPage {...props} />,
     productDetails: <ProductDetailsPage {...props} />,
   };
-
   return (
     <div>
       <Navbar page={page} setPage={setPage} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />

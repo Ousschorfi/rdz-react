@@ -1,6 +1,7 @@
-import { useState } from 'react';
+
 import './FloatingContact.css';
 import { labels } from '../data/data';
+import { useState, useEffect } from 'react';
 
 function FloatingContact({ lang }) {
   const [open, setOpen] = useState(false);
@@ -16,6 +17,14 @@ function FloatingContact({ lang }) {
     setForm({ ...form, [e.target.name]: e.target.value });
     setErrors({ ...errors, [e.target.name]: '' });
   };
+
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape' && open) handleClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [open]);
 
   const handleSubmit = e => {
     e.preventDefault();
