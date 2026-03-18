@@ -18,14 +18,15 @@ function ContactPage({ lang }) {
     setErrors({ ...errors, [e.target.name]: '' });
   };
 
-  const validate = () => {
-    const e = {};
-    if (!form.name.trim()) e.name = t.errors.name;
-    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = t.errors.email;
-    if (!form.role) e.role = t.errors.role;
-    if (!form.message.trim()) e.message = t.errors.message;
-    return e;
-  };
+    const validate = () => {
+      const e = {};
+      if (!form.name.trim()) e.name = t.errors.name;
+      if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = t.errors.email;
+      if (!form.phone.trim()) e.phone = lang === 'fr' ? 'Le numéro de téléphone est requis.' : lang === 'ar' ? 'رقم الهاتف مطلوب.' : 'Phone number is required.';
+      if (!form.role) e.role = t.errors.role;
+      if (!form.message.trim()) e.message = t.errors.message;
+      return e;
+    };
 
   const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
@@ -102,11 +103,13 @@ function ContactPage({ lang }) {
                 </div>
               </div>
 
-              <div className="form-row">
-                <div className="form-field">
-                  <input type="tel" name="phone" placeholder={t.phonePlaceholder}
-                    value={form.phone} onChange={handleChange} />
-                </div>
+            <div className="form-row">
+              <div className="form-field">
+                <input type="tel" name="phone" placeholder={t.phonePlaceholder}
+                  value={form.phone} onChange={handleChange}
+                  className={errors.phone ? 'error' : ''} />
+                {errors.phone && <span className="field-error">{errors.phone}</span>}
+              </div>
                 <div className="form-field">
                   <select name="product" value={form.product} onChange={handleChange}>
                     <option value="">{t.productPlaceholder}</option>
