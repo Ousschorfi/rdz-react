@@ -48,7 +48,7 @@ function HomePage({ setPage, lang }) {
 
               <div className="hero-badge">
                 <span></span>
-                {lang === 'fr' ? 'Fabricant leader' : 'North Africa\'s #1 Manufacturer'}
+                {lang === 'fr' ? 'Fabricant leader' : lang === 'ar' ? 'المصنِع الرئيسي' : 'Leading Manufacturer'}
               </div>
 
               <h1>

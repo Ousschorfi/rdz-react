@@ -28,17 +28,9 @@
   width: auto;
 }
 
-.nav-logo-text {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--navy);
-  letter-spacing: 0.5px;
-}
-
 .nav-links {
   display: flex;
-  gap: 28px;
+  gap: 30px;
   align-items: center;
   list-style: none;
 }
