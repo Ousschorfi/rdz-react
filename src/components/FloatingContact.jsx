@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './FloatingContact.css';
+import { labels } from '../data/data';
 
 function FloatingContact({ lang }) {
   const [open, setOpen] = useState(false);
@@ -7,38 +8,7 @@ function FloatingContact({ lang }) {
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', notes: '' });
   const [errors, setErrors] = useState({});
 
-  const labels = {
-    en: {
-      title: 'Interested to learn more?',
-      sub: 'We are here to help!',
-      firstName: 'First Name',
-      lastName: 'Last Name',
-      email: 'Company Email',
-      notes: 'Optional Notes',
-      submit: 'Submit',
-      success: 'Thank you! We\'ll be in touch soon.',
-    },
-    fr: {
-      title: 'Intéressé d\'en savoir plus ?',
-      sub: 'Nous sommes là pour vous aider !',
-      firstName: 'Prénom',
-      lastName: 'Nom',
-      email: 'E-mail professionnel',
-      notes: 'Notes optionnelles',
-      submit: 'Envoyer',
-      success: 'Merci ! Nous vous contacterons bientôt.',
-    },
-    ar: {
-      title: 'هل تريد معرفة المزيد؟',
-      sub: 'نحن هنا للمساعدة!',
-      firstName: 'الاسم الأول',
-      lastName: 'اسم العائلة',
-      email: 'البريد الإلكتروني المهني',
-      notes: 'ملاحظات اختيارية',
-      submit: 'إرسال',
-      success: 'شكراً لك! سنتواصل معك قريباً.',
-    },
-  };
+  
 
   const t = labels[lang] || labels.en;
 
@@ -75,28 +45,28 @@ function FloatingContact({ lang }) {
           </div>
         ) : (
           <>
-            <div dir="rtl" className="fc-header">
+            <div dir="ltr" className="fc-header">
               <h3>{t.title}</h3>
               <p>{t.sub}</p>
             </div>
-            <form dir="rtl" className="fc-form" onSubmit={handleSubmit} noValidate>
+            <form dir="ltr" className="fc-form" onSubmit={handleSubmit} noValidate>
               <input
                 type="text" name="firstName"
                 placeholder={t.firstName}
                 value={form.firstName} onChange={handleChange}
-                dir="rtl" className={errors.firstName ? 'error' : ''}
+                dir="ltr" className={errors.firstName ? 'error' : ''}
               />
               <input
                 type="text" name="lastName"
                 placeholder={t.lastName}
                 value={form.lastName} onChange={handleChange}
-               dir="rtl"  className={errors.lastName ? 'error' : ''}
+               dir="ltr"  className={errors.lastName ? 'error' : ''}
               />
               <input
                 type="email" name="email"
                 placeholder={t.email}
                 value={form.email} onChange={handleChange}
-                dir="rtl"
+                dir="ltr"
                 className={errors.email ? 'error' : ''}
               />
               <textarea

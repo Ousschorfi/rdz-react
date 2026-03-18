@@ -355,6 +355,38 @@ export const PROCESS_STEPS = {
     { side: 'left', img: 'img/PACKING.webp', title: 'التعبئة', desc: 'بعد آخر آلة يتم توجيه العلب إلى محطة التعبئة حيث يتم تجميعها في حزم سداسية. تقوم آلة التعبئة بتوضيبها للشحن.' },
   ],
 };
+export const labels = {
+    en: {
+      title: 'Interested to learn more?',
+      sub: 'We are here to help!',
+      firstName: 'First Name',
+      lastName: 'Last Name',
+      email: 'Company Email',
+      notes: 'Optional Notes',
+      submit: 'Submit',
+      success: 'Thank you! We\'ll be in touch soon.',
+    },
+  fr: {
+    title: 'Intéressé d\'en savoir plus ?',
+    sub: 'Nous sommes là pour vous aider !',
+    firstName: 'Prénom',
+    lastName: 'Nom',
+    email: 'E-mail professionnel',
+    notes: 'Notes optionnelles',
+    submit: 'Envoyer',
+    success: 'Merci ! Nous vous contacterons bientôt.',
+  },
+  ar: {
+    title: 'هل تريد معرفة المزيد؟',
+    sub: 'نحن هنا للمساعدة!',
+    firstName: 'الاسم الأول',
+    lastName: 'اسم العائلة',
+    email: 'البريد الإلكتروني المهني',
+    notes: 'ملاحظات اختيارية',
+    submit: 'إرسال',
+    success: 'شكراً لك! سنتواصل معك قريباً.',
+  },
+  };
 
 export const PRODUCTS_DATA = [
   { name: 'Flat 120', diameter: 53, height: 120, img: 'img/Flat 120.webp', pdf: 'pdf/01.pdf' },
