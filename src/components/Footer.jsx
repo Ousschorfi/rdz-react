@@ -26,14 +26,14 @@ function Footer({ setPage, lang }) {
 
         <div className="footer-col">
           <h4>{t.contact}</h4>
-          <p><i className="bi bi-geo-alt" /> National road no 5 Reghaïa-Alger</p>
-          <a href="tel:023842911"><i className="bi bi-telephone" /> 023 842 911</a>
-          <a href="mailto:info@rdz-aerosol.com"><i className="bi bi-envelope" /> info@rdz-aerosol.com</a>
+          <p dir="ltr"><i className="bi bi-geo-alt" /> National road no 5 Reghaïa-Alger</p>
+          <a href="tel:023842911" dir="ltr"><i className="bi bi-telephone" /> 023 842 911</a>
+          <a href="mailto:info@rdz-aerosol.com" dir="ltr"><i className="bi bi-envelope" /> info@rdz-aerosol.com</a>
           <p style={{ marginTop: 8 }}><i className="bi bi-clock" /> {t.hours}</p>
         </div>
       </div>
 
-      <div className="footer-bottom">{t.copyright}</div>
+      <div dir="ltr" className="footer-bottom">{t.copyright}</div>
     </footer>
   );
 }

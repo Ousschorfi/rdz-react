@@ -85,7 +85,7 @@ export const translations = {
     footer: {
       description: "Manufacturing and industry of aluminum monobloc aerosol cans. North Africa's pioneering force.",
       nav: 'Navigation', contact: 'Contact',
-      copyright: 'Reine Des Zibans © 2025. All rights reserved.',
+      copyright: 'Reine Des Zibans © 2026. All rights reserved.',
       hours: 'Sat–Thu  8:00am – 4:00pm',
     },
   },
@@ -172,7 +172,7 @@ export const translations = {
     footer: {
       description: "Fabrication et industrie de bouteilles aérosol monobloc en aluminium. Le pionnier en Afrique du Nord.",
       nav: 'Navigation', contact: 'Contact',
-      copyright: 'Reine Des Zibans © 2025. Tous droits réservés.',
+      copyright: 'Reine Des Zibans © 2026. Tous droits réservés.',
       hours: 'Sam–Jeu  8h00 – 16h00',
     },
   },
@@ -263,7 +263,7 @@ export const translations = {
     footer: {
       description: 'تصنيع وصناعة علب الأيروسول الأحادية من الألومنيوم. الرائد في شمال أفريقيا.',
       nav: 'التنقل', contact: 'اتصل بنا',
-      copyright: 'رين دي زيبان © 2025. جميع الحقوق محفوظة.',
+      copyright: 'Reine Des Zibans © 2026. جميع الحقوق محفوظة.',
       hours: 'السبت–الخميس  8:00ص – 4:00م',
     },
   },

@@ -96,7 +96,7 @@
 }
 
 .faq-header h5 {
-  font-size: 11px;
+  font-size: 17px;
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--red);
@@ -194,7 +194,7 @@
 }
 
 .team-card p {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--red);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -210,12 +210,12 @@
 .manager-card h4 {
   font-family: var(--font-display);
   font-size: 28px;
-  color: #fff;
+  color: #c4aa63;
 }
 
 .manager-card p {
   color: var(--red);
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 2px;
 }
 

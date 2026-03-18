@@ -76,7 +76,7 @@ function ProcessPage({ setPage, lang }) {
         </div>
       </div>
 
-      <div className="steps-section">
+      <div dir='ltr' className="steps-section">
         {steps.map((step, i) => (
           <StepCard key={i} step={step} index={i} lang={lang} />
         ))}
@@ -84,12 +84,12 @@ function ProcessPage({ setPage, lang }) {
 
       <div className="process-cta">
         <div className="process-cta-inner">
-          <h2>{lang === 'fr' ? 'Prêt à commencer ?' : 'Ready to get started?'}</h2>
+          <h2>{lang === 'fr' ? 'Prêt à commencer ?' : lang === 'ar' ? 'جاهز للبدء؟' : 'Ready to get started?'}</h2>
           <p>{t.footerText}</p>
           <div className="process-cta-btns">
             <button className="btn-primary" onClick={() => setPage('products')}>{t.footerBtn}</button>
             <button className="btn-outline" onClick={() => setPage('contact')}>
-              {lang === 'fr' ? 'Nous contacter' : 'Contact Us'}
+              {lang === 'fr' ? 'Nous contacter' : lang === 'ar' ? 'اتصل بنا' : 'Contact Us'}
             </button>
           </div>
         </div>

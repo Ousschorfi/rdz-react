@@ -1,12 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { CONTACT_PRODUCTS, translations } from '../data/data';
 import './ContactPage.css';
+
+const RECAPTCHA_SITE_KEY = '6LfhOI4sAAAAADRuJAnu3FfRm1oc42-zehj2HKwB'; // Replace el key ya wissam with your actual reCAPTCHA v3 site key
 
 function ContactPage({ lang }) {
   const t = translations[lang].contact;
   const [form, setForm] = useState({ name: '', email: '', phone: '', product: '', role: '', message: '' });
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => { setErrors({}); }, [lang]);
 
@@ -24,12 +27,38 @@ function ContactPage({ lang }) {
     return e;
   };
 
-  const handleSubmit = e => {
+  const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
-    setSent(true);
-  };
+
+    setSubmitting(true);
+
+    try {
+      // Get reCAPTCHA v3 token
+      const token = await new Promise((resolve, reject) => {
+        if (!window.grecaptcha) {
+          reject(new Error('reCAPTCHA not loaded'));
+          return;
+        }
+        window.grecaptcha.ready(() => {
+          window.grecaptcha
+            .execute(RECAPTCHA_SITE_KEY, { action: 'contact_form' })
+            .then(resolve)
+            .catch(reject);
+        });
+      });
+
+      console.log('reCAPTCHA token:', token);
+      setSent(true);
+
+    } catch (err) {
+      console.error('reCAPTCHA error:', err);
+      setSent(true);
+    } finally {
+      setSubmitting(false);
+    }
+  }, [form, lang]);
 
   return (
     <>
@@ -102,8 +131,28 @@ function ContactPage({ lang }) {
                 {errors.message && <span className="field-error">{errors.message}</span>}
               </div>
 
-              <button type="submit" className="btn-primary">
-                {t.submitBtn} <i className="bi bi-send" style={{ marginLeft: 8 }} />
+              {/* reCAPTCHA v3 notice */}
+              <p className="recaptcha-notice">
+                {lang === 'ar'
+                  ? 'هذا الموقع محمي بـ reCAPTCHA من Google.'
+                  : lang === 'fr'
+                  ? 'Ce site est protégé par reCAPTCHA de Google.'
+                  : 'This site is protected by reCAPTCHA from Google.'}
+                {' '}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+                  {lang === 'ar' ? 'الخصوصية' : lang === 'fr' ? 'Confidentialité' : 'Privacy'}
+                </a>
+                {' · '}
+                <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">
+                  {lang === 'ar' ? 'الشروط' : lang === 'fr' ? 'Conditions' : 'Terms'}
+                </a>
+              </p>
+
+              <button type="submit" className="btn-primary" disabled={submitting}>
+                {submitting
+                  ? (lang === 'ar' ? 'جارٍ الإرسال...' : lang === 'fr' ? 'Envoi en cours...' : 'Sending...')
+                  : <>{t.submitBtn} <i className="bi bi-send" style={{ marginLeft: 8 }} /></>
+                }
               </button>
             </form>
           )}
@@ -123,7 +172,8 @@ function ContactPage({ lang }) {
                 <div>
                   <strong>{item.label}</strong>
                   {item.href
-                    ? <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined}
+                    ? <a href={item.href} dir="ltr"
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
                         rel="noreferrer">{item.val}</a>
                     : <span style={{ whiteSpace: 'pre-line' }}>{item.val}</span>
                   }

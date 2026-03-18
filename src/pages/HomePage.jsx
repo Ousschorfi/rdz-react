@@ -49,7 +49,7 @@ function HomePage({ setPage, lang }) {
               </div>
 
             </div>
-            <div className="hero-cans">
+            <div dir='ltr' className="hero-cans">
               <img className="can1" src="images/hero_can_1.webp" alt="RDZ Aerosol Can"
                 onError={e => { e.target.style.display = 'none'; }} />
               <img className="can2" src="images/hero_can_2.webp" alt="RDZ Aerosol Can"

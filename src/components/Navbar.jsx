@@ -56,16 +56,19 @@ function Navbar({ page, setPage, lang, setLang, theme, setTheme }) {
 
         {/* LANG SWITCHER */}
         <div className="lang-switcher">
-          <button className={lang === 'en' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('en')}>
-            🇬🇧 <span className="lang-label">EN</span>
+          <button className={lang === 'en' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('en')} title="English">
+            <img src="https://flagcdn.com/w20/gb.png" alt="English" width="20" height="14" />
+            <span className="lang-label">EN</span>
           </button>
           <div className="lang-divider" />
-          <button className={lang === 'fr' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('fr')}>
-            🇫🇷 <span className="lang-label">FR</span>
+          <button className={lang === 'fr' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('fr')} title="Français">
+            <img src="https://flagcdn.com/w20/fr.png" alt="Français" width="20" height="14" />
+            <span className="lang-label">FR</span>
           </button>
           <div className="lang-divider" />
-          <button className={lang === 'ar' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('ar')}>
-            🇩🇿 <span className="lang-label">AR</span>
+          <button className={lang === 'ar' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('ar')} title="العربية">
+            <img src="https://flagcdn.com/w20/dz.png" alt="العربية" width="20" height="14" />
+            <span className="lang-label">AR</span>
           </button>
         </div>
 
