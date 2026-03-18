@@ -65,7 +65,7 @@ function HomePage({ setPage, lang }) {
                 </button>
                 <button className="hero-link" onClick={() => setPage('about')}>
                   <i className="bi bi-play-circle" />
-                  {lang === 'fr' ? 'À propos de nous' : 'About us'}
+                  {lang === 'fr' ? 'À propos de nous': lang === 'ar' ? 'معلومات عنا' : 'About us'}
                 </button>
               </div>
 
