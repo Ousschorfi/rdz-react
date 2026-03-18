@@ -176,6 +176,98 @@ export const translations = {
       hours: 'Sam–Jeu  8h00 – 16h00',
     },
   },
+  ar: {
+    nav: {
+      products: 'المنتجات',
+      productsDetails: 'تفاصيل المنتجات',
+      sustainability: 'الاستدامة',
+      process: 'العملية',
+      about: 'من نحن',
+      contact: 'اتصل بنا',
+      contactus: 'اتصل بنا',
+    },
+    home: {
+      heroTitle1: 'مرحباً بكم في رائدة',
+      heroTitle2: 'شمال أفريقيا في',
+      heroTitle3: 'تصنيع الأيروسول',
+      heroSub: 'علب أيروسول أحادية القطعة من الألومنيوم — مصنوعة بدقة، مصممة لتدوم.',
+      heroBtn: 'اكتشف المنتجات',
+      whyLabel: 'لماذا تختارنا؟',
+      whyTitle: 'التميز في كل علبة',
+      whyCta: 'للمزيد من المعلومات —',
+      whyCtaLink: 'اتصل بنا.',
+      productsStrip: 'بعض منتجاتنا',
+      cards: [
+        { title: 'الجودة والأداء', desc: 'تنتج RDZ علباً تضمن أداءً ممتازاً ورشاً متسقاً. تلبي اختباراتنا الصارمة وتتجاوز معايير الصناعة.' },
+        { title: 'الخبرة والخدمة', desc: 'خبرة واسعة في تصنيع علب الأيروسول. نعطي الأولوية لعلاقات قوية مع العملاء من خلال خدمة شخصية من التصميم إلى الإنتاج.' },
+        { title: 'الطباعة والتصميم', desc: 'نصمم حلولاً إبداعية تعكس هوية علامتك التجارية. طباعة أوفست فاخرة مع مطابقة ألوان Pantone المخصصة.' },
+        { title: 'علب مخصصة بخبرة', desc: 'متخصصون في علب الأيروسول المخصصة من الألومنيوم — من الحجم إلى التشطيب الفريد. من المفهوم إلى الإنتاج بسلاسة.' },
+      ],
+    },
+    about: {
+      heroTitle: 'من نحن', breadcrumb: 'RDZ / من نحن',
+      storyLabel: 'قصتنا', storyTitle: 'الأول في شمال أفريقيا',
+      storyP1: 'RDZ أو REINE DES ZIBANS، تأسست في يوليو 2021، وهي أول قوة رائدة في تصنيع علب الأيروسول الأحادية من الألومنيوم في شمال أفريقيا. شركة رائدة متخصصة في إنتاج علب أيروسول ألومنيوم عالية الجودة للصناعات التجميلية وغيرها.',
+      storyP2: 'تضمن الشركة الامتثال لأكثر معايير السلامة والنظافة صرامةً وتقدم مجموعة متنوعة من العلب بأحجام مختلفة لتلبية الاحتياجات المحددة لكل عميل.',
+      storyBtn: 'تواصل معنا',
+      missionsLabel: 'توجهنا', missionsTitle: 'مهامنا',
+      faqLabel: 'الأسئلة الشائعة', faqTitle: 'هل لديك أسئلة؟',
+      faqSub: 'اعثر على إجابات للأسئلة الشائعة حول منتجاتنا وعملياتنا وخدماتنا.',
+      faqBtn: 'اسأل المزيد',
+      teamLabel: 'الفريق', teamTitle: 'فريقنا', managerTitle: 'مدير',
+    },
+    process: {
+      heroTitle: 'عمليتنا', breadcrumb: 'RDZ / العملية',
+      label: 'التصنيع', title: 'من سبيكة الألومنيوم إلى المنتج النهائي',
+      intro: 'خطوة بخطوة خلال عملية صنع علب الأيروسول عالية الجودة. كل علبة تلبي معايير مراقبة الجودة الصارمة لدينا.',
+      footerText: 'شكراً لاهتمامك بعملية التصنيع لدينا. لأي استفسار لا تتردد في التواصل معنا.',
+      footerBtn: 'استكشف جميع المنتجات',
+    },
+    products: {
+      heroTitle: 'المنتجات', breadcrumb: 'RDZ / المنتجات',
+      intro: 'تتخصص RDZ في صنع علب أيروسول ألومنيوم مخصصة تلبي احتياجاتك المحددة، وتوفر مجموعة متنوعة من الأحجام والأشكال والتشطيبات.',
+      filtersTitle: 'الفلاتر', resetAll: 'إعادة تعيين',
+      filterName: 'اسم المنتج', filterDiam: 'القطر (ملم)', filterHeight: 'الارتفاع (ملم)',
+      searchPlaceholder: 'ابحث عن منتجات…',
+      resultsFound: (n) => `${n} منتج موجود`,
+      noResults: 'لا توجد منتجات تطابق الفلاتر.',
+    },
+    sustainability: {
+      heroTitle: 'الاستدامة', breadcrumb: 'RDZ / الاستدامة',
+      label: 'البيئة', title: 'لماذا الألومنيوم؟',
+      intro: 'في RDZ، نلتزم بالاستدامة في كل جانب من جوانب عملية التصنيع — من توريد المواد إلى تسليم علب الأيروسول للعملاء.',
+      bannerTitle: 'ملتزمون بمستقبل أكثر خضرة',
+      bannerText: 'كل علبة ننتجها هي خطوة نحو عالم أكثر استدامة. الألومنيوم قابل لإعادة التدوير إلى ما لا نهاية.',
+      cards: [
+        { title: 'خفيف الوزن وموفر للمساحة', desc: 'علبنا الألومنيومية خفيفة ومدمجة، مما يسمح بشحن المزيد من الوحدات وتقليل انبعاثات الكربون.' },
+        { title: 'تغليف مستدام', desc: 'نستخدم خيارات تغليف مستدامة مثل صناديق الكرتون والمواد الصديقة للبيئة لتقليل بصمتنا الكربونية.' },
+        { title: 'تأثير بيئي أقل', desc: 'للألومنيوم تأثير بيئي أقل من البلاستيك أو الفولاذ بفضل معدلات إعادة التدوير العالية.' },
+        { title: 'قابل لإعادة التدوير إلى ما لا نهاية', desc: 'يمكن إذابة الألومنيوم وإعادة استخدامه مراراً وتكراراً. نشجع عملاءنا على إعادة تدوير علبهم.' },
+      ],
+    },
+    contact: {
+      heroTitle: 'اتصل بنا', breadcrumb: 'RDZ / اتصل بنا',
+      label: 'تواصل معنا', title: 'يسعدنا سماعك',
+      sub: 'فريقنا سعيد بمساعدتك في أي أسئلة لديك.',
+      namePlaceholder: 'الاسم الكامل *', emailPlaceholder: 'البريد الإلكتروني *',
+      phonePlaceholder: 'رقم الهاتف', productPlaceholder: 'المنتج (اختياري)',
+      rolePlaceholder: 'أنت *', roles: ['عميل', 'مورد', 'موظف', 'أخرى'],
+      messagePlaceholder: 'رسالتك *', submitBtn: 'إرسال الرسالة',
+      successTitle: 'تم إرسال الرسالة بنجاح!', successSub: 'سنرد عليك في أقرب وقت ممكن.',
+      infoTitle: 'معلومات الاتصال',
+      address: 'العنوان', addressVal: 'الطريق الوطني رقم 5\nرغاية-الجزائر',
+      phone: 'الهاتف', email: 'البريد الإلكتروني',
+      hours: 'ساعات العمل', hoursVal: 'السبت – الخميس\n8:00 ص – 4:00 م',
+      errors: { name: 'الاسم الكامل مطلوب.', email: 'البريد الإلكتروني صحيح مطلوب.', role: 'يرجى تحديد دورك.', message: 'الرسالة لا يمكن أن تكون فارغة.' },
+    },
+    footer: {
+      description: 'تصنيع وصناعة علب الأيروسول الأحادية من الألومنيوم. الرائد في شمال أفريقيا.',
+      nav: 'التنقل', contact: 'اتصل بنا',
+      copyright: 'رين دي زيبان © 2025. جميع الحقوق محفوظة.',
+      hours: 'السبت–الخميس  8:00ص – 4:00م',
+    },
+  },
+  
 };
 export const MISSIONS = {
   en: [
@@ -198,6 +290,16 @@ export const MISSIONS = {
     { title: 'Investissement en R&D', desc: "Investir dans la recherche et le développement pour améliorer continuellement nos produits et processus." },
     { title: 'Fournisseur de confiance', desc: "Maintenir notre réputation de fournisseur fiable, reconnu pour la qualité, l'innovation et le service client." },
   ],
+  ar: [
+    { title: 'علب أيروسول ألومنيوم فاخرة', desc: 'تصنيع علب أيروسول أحادية القطعة عالية الجودة للصناعات التجميلية وغيرها.' },
+    { title: 'الامتثال للسلامة والنظافة', desc: 'ضمان امتثال المنتجات لأكثر معايير السلامة والنظافة صرامةً.' },
+    { title: 'حلول مبتكرة', desc: 'تقديم حلول مبتكرة لتلبية أكثر متطلبات صناعة التجميل تطلباً.' },
+    { title: 'حلول مخصصة لكل عميل', desc: 'العمل عن كثب مع العملاء لتلبية احتياجاتهم وتوقعاتهم المحددة.' },
+    { title: 'تجاوز التوقعات', desc: 'تجاوز توقعات العملاء باستمرار لضمان رضاهم ونجاحهم في السوق.' },
+    { title: 'خدمة استثنائية', desc: 'تقديم خدمة عملاء استثنائية وبناء علاقات طويلة الأمد مع العملاء.' },
+    { title: 'الاستثمار في البحث والتطوير', desc: 'الاستثمار في البحث والتطوير لتحسين المنتجات والعمليات باستمرار.' },
+    { title: 'مورد موثوق', desc: 'الحفاظ على سمعتنا كمورد موثوق معروف بالجودة والابتكار وخدمة العملاء.' },
+  ],
 };
 
 export const FAQ_DATA = {
@@ -219,6 +321,15 @@ export const FAQ_DATA = {
     { q: 'Quelle est la procédure pour travailler avec vous ?', a: "Contactez-nous, demandez un devis, approuvez les designs et nous lancerons la production." },
     { q: 'Comment ouvrir un compte chez vous ?', a: "Vous devez fournir : Registre de commerce, Identification fiscale, Identification statistique, Copie de la pièce d'identité du gérant, Copie de l'enregistrement de la marque, Numéro de compte bancaire, Article de taxation, Bon de commande avec cachet et date." },
   ],
+  ar: [
+    { q: 'ما تقنيات الطباعة التي تستخدمونها؟', a: 'نستخدم طباعة أوفست جافة عالية الجودة، قادرة على تطبيق ما يصل إلى 9 ألوان PANTONE، مما يضمن تصاميم نابضة بالحياة.' },
+    { q: 'هل يمكنكم إنتاج منتجات مخصصة؟', a: 'نعم، نقدم مجموعة واسعة من خيارات التخصيص بما في ذلك الأشكال والأطوال والأقطار (45 و53 ملم) والألوان والتشطيبات.' },
+    { q: 'هل تدعمون طباعة CMYK؟', a: 'لا، نستخدم حصرياً مطابقة ألوان Pantone ويمكننا تطبيق ما يصل إلى 9 ألوان.' },
+    { q: 'ما الحد الأدنى لكمية الطلب؟', a: 'الحد الأدنى لكمية الطلب هو 20,000 وحدة لكل منتج.' },
+    { q: 'ما الصناعات التي يمكنها الاستفادة من علب RDZ؟', a: 'تُستخدم علبنا في قطاعات التجميل والصيدلة والعناية الشخصية والمنزلية والصناعية.' },
+    { q: 'ما الإجراءات المتبعة للعمل معكم؟', a: 'تواصل معنا، اطلب عرض سعر، وافق على التصاميم وسنبدأ الإنتاج.' },
+    { q: 'كيف أفتح حساباً معكم؟', a: 'تحتاج إلى تقديم: السجل التجاري، التعريف الضريبي، التعريف الإحصائي، نسخة من هوية المدير، نسخة من تسجيل العلامة التجارية، رقم الحساب البنكي، نموذج الطلب بالختم والتاريخ.' },
+  ],
 };
 
 export const PROCESS_STEPS = {
@@ -235,6 +346,13 @@ export const PROCESS_STEPS = {
     { side: 'left', img: 'img/DECORATION.webp', title: 'DÉCORATION', desc: "La zone de décoration comprend une encolleuse de base, une unité d'impression capable d'appliquer jusqu'à neuf couleurs Pantone, et un applicateur de vernis. Un système QA garantit des résultats parfaits." },
     { side: 'right', img: 'img/NECKER.webp', title: 'NECKER', desc: "Le corps cylindrique de la boîte est progressivement effilé à l'aide d'un dispositif matriciel. Un détecteur de fuites identifie les micro-fuites jusqu'à 50 microns." },
     { side: 'left', img: 'img/PACKING.webp', title: 'EMBALLAGE', desc: "Les boîtes sont dirigées vers la station d'emballage où elles sont regroupées en paquets hexagonaux. Une machine d'emballage palettise les boîtes pour l'expédition." },
+  ],
+  ar: [
+    { side: 'left', img: 'img/EXTRUSION.webp', title: 'البثق', desc: 'يتم تشحيم سبائك الألومنيوم ومحاذاتها وضغطها في أسطوانات بقوة تصل إلى 400 طن. ثم يتم تحديد حجمها وقصها وغسلها بالمنظفات عند 80 درجة مئوية وتجفيفها.' },
+    { side: 'right', img: 'img/COATING.webp', title: 'الطلاء', desc: 'تخضع العلب لعملية طلاء داخلي حيث تضع آلات متخصصة طبقة من الورنيش بالداخل لحماية المنتج. ثم يتم تصليبها في فرن وتبريدها.' },
+    { side: 'left', img: 'img/DECORATION.webp', title: 'الزخرفة', desc: 'تتكون منطقة الزخرفة من طلاء أساسي ووحدة طباعة قادرة على تطبيق ما يصل إلى تسعة ألوان Pantone وطبقة ورنيش نهائية. يضمن نظام ضمان الجودة نتائج طباعة مثالية.' },
+    { side: 'right', img: 'img/NECKER.webp', title: 'التضييق', desc: 'يتم تضييق جسم العلبة الأسطواني تدريجياً باستخدام جهاز تمديد مصفوفة. يحدد كاشف التسرب تسربات دقيقة تصل إلى 50 ميكرون لضمان المرور فقط للعلب المثالية.' },
+    { side: 'left', img: 'img/PACKING.webp', title: 'التعبئة', desc: 'بعد آخر آلة يتم توجيه العلب إلى محطة التعبئة حيث يتم تجميعها في حزم سداسية. تقوم آلة التعبئة بتوضيبها للشحن.' },
   ],
 };
 
@@ -337,6 +455,29 @@ export const PRODUCT_DETAILS_CONTENT = {
       whiteSoft: 'Base Blanche + Finition Toucher Doux',
       whiteSemi: 'Base Blanche + Finition Semi-Mat',
       whiteGlossy: 'Base Blanche + Finition Brillante',
+    },
+  },
+  ar: {
+    heroTitle: 'تفاصيل المنتجات',
+    breadcrumb: 'RDZ / تفاصيل المنتجات',
+    shapesTitle: 'الأشكال',
+    diam45: 'قطر 45 ملم',
+    diam53: 'قطر 53 ملم',
+    heightTitle: 'نطاق ارتفاع التصنيع',
+    printTitle: 'الطباعة والتشطيب',
+    printDesc: 'تخضع علب الأيروسول لدينا لطباعة وتشطيب عالي الجودة، تبدأ بقاعدة قوية وطبقة ورنيش مصقولة. نقدم ما يصل إلى 9 ألوان Pantone.',
+    features: [
+      'خيارات قاعدة: أبيض أو معدن',
+      'حتى 9 ألوان Pantone',
+      'طبقة ورنيش ناعمة: لامعة، شبه مطفأة، أو ناعمة اللمس',
+    ],
+    tooltips: {
+      metalSoft: 'قاعدة معدنية + تشطيب ناعم اللمس',
+      metalSemi: 'قاعدة معدنية + تشطيب شبه مطفأ',
+      metalGlossy: 'قاعدة معدنية + تشطيب لامع',
+      whiteSoft: 'قاعدة بيضاء + تشطيب ناعم اللمس',
+      whiteSemi: 'قاعدة بيضاء + تشطيب شبه مطفأ',
+      whiteGlossy: 'قاعدة بيضاء + تشطيب لامع',
     },
   },
 };

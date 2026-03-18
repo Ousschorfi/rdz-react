@@ -6,7 +6,7 @@ const TEAM = [
   { name: 'Idir Mustapha', role: { en: 'Head of Quality Control', fr: 'Responsable Contrôle Qualité' } },
   { name: 'Amri Ali', role: { en: 'Head of Production', fr: 'Responsable Production' } },
   { name: 'Slimanou Karim', role: { en: 'Administrative & Financial Director', fr: 'Directeur Administratif et Financier' } },
-  { name: 'Reffas Saïd', role: { en: 'Head of Supply', fr: 'Responsable Approvisionnement' } },
+  { name: 'Refas Saïd', role: { en: 'Head of Supply', fr: 'Responsable Approvisionnement' } },
   { name: 'Harat Safia', role: { en: 'Secretary', fr: 'Secrétaire' } },
   { name: 'Belkadi Mohamed', role: { en: 'HRM', fr: 'Ressources Humaines' } },
   { name: 'Henni Mahrez', role: { en: 'Head of Graphic Design & Development', fr: 'Responsable Design & Développement' } },
@@ -43,7 +43,7 @@ function AboutPage({ setPage, lang }) {
           <p>{t.storyP2}</p>
           <button className="btn-primary" onClick={() => setPage('contact')}>{t.storyBtn}</button>
         </div>
-        <img src="images/hero_can_2.webp" alt="RDZ Can"
+        <img src="images/about_story.webp" alt="Our Story"
           onError={e => { e.target.style.display = 'none'; }} />
       </div>
 

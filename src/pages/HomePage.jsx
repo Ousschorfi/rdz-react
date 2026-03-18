@@ -6,27 +6,57 @@ function HomePage({ setPage, lang }) {
 
   return (
     <>
-      <div className="hero">
-        <div className="hero-inner">
-          <div className="hero-text">
-            <h1>
-              <em>{t.heroTitle1}</em><br />
-              {t.heroTitle2}<br />
-              {t.heroTitle3}
-            </h1>
-            <p>{t.heroSub}</p>
-            <button className="btn-primary" onClick={() => setPage('products')}>
-              {t.heroBtn}
-            </button>
-          </div>
-          <div className="hero-cans">
-            <img className="can1" src="images/hero_can_1.webp" alt="RDZ Aerosol Can"
-              onError={e => { e.target.style.display = 'none'; }} />
-            <img className="can2" src="images/hero_can_2.webp" alt="RDZ Aerosol Can"
-              onError={e => { e.target.style.display = 'none'; }} />
+        <div className="hero">
+          <div className="hero-inner">
+            <div className="hero-text">
+
+              <div className="hero-badge">
+                <span></span>
+                {lang === 'fr' ? 'Fabricant leader' : 'North Africa\'s #1 Manufacturer'}
+              </div>
+
+              <h1>
+                <em>{t.heroTitle1}</em>
+                {t.heroTitle2}<br />
+                {t.heroTitle3}
+              </h1>
+
+              <p>{t.heroSub}</p>
+
+              <div className="hero-actions">
+                <button className="btn-primary" onClick={() => setPage('products')}>
+                  {t.heroBtn}
+                </button>
+                <button className="hero-link" onClick={() => setPage('about')}>
+                  <i className="bi bi-play-circle" />
+                  {lang === 'fr' ? 'À propos de nous' : 'About us'}
+                </button>
+              </div>
+
+              <div className="hero-stats">
+                <div>
+                  <div className="hero-stat-value">45+</div>
+                  <div className="hero-stat-label">{lang === 'fr' ? 'Produits' : 'Products'}</div>
+                </div>
+                <div>
+                  <div className="hero-stat-value">2021</div>
+                  <div className="hero-stat-label">{lang === 'fr' ? 'Fondée' : 'Founded'}</div>
+                </div>
+                <div>
+                  <div className="hero-stat-value">9</div>
+                  <div className="hero-stat-label">{lang === 'fr' ? 'Couleurs Pantone' : 'Pantone Colors'}</div>
+                </div>
+              </div>
+
+            </div>
+            <div className="hero-cans">
+              <img className="can1" src="images/hero_can_1.webp" alt="RDZ Aerosol Can"
+                onError={e => { e.target.style.display = 'none'; }} />
+              <img className="can2" src="images/hero_can_2.webp" alt="RDZ Aerosol Can"
+                onError={e => { e.target.style.display = 'none'; }} />
+            </div>
           </div>
         </div>
-      </div>
 
       <div className="why-section">
         <div className="why-inner">

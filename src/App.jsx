@@ -13,10 +13,29 @@ import ProductDetailsPage from './pages/ProductDetailsPage';
 function App() {
   const [page, setPage] = useState('home');
   const [lang, setLang] = useState('en');
+  const [theme, setTheme] = useState(
+    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  );
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [page]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.documentElement.setAttribute('lang', lang);
+  }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleChange = (e) => setTheme(e.matches ? 'dark' : 'light');
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
   const props = { setPage, lang };
 
@@ -32,7 +51,7 @@ function App() {
 
   return (
     <div>
-      <Navbar page={page} setPage={setPage} lang={lang} setLang={setLang} />
+      <Navbar page={page} setPage={setPage} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
       {pages[page]}
       <Footer setPage={setPage} lang={lang} />
       <ScrollTop />

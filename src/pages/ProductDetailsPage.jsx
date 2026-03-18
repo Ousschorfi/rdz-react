@@ -85,33 +85,45 @@ function ProductDetailsPage({ lang }) {
         </div>
       </div>
 
-      <section className="pd-printing">
+            <section className="pd-printing">
         <div className="pd-printing-inner">
           <h2>{t.printTitle}</h2>
           <p>{t.printDesc}</p>
-          <ol className="pd-features">
-            {t.features.map((f, i) => <li key={i}>{f}</li>)}
-          </ol>
 
-          <div className="pd-can-wrap" onClick={() => setActiveTooltip(null)}>
-            <img src="images/vernis.webp" alt="Can finishing"
-              onError={e => { e.target.style.display = 'none'; }} />
+          <div className="pd-printing-layout">
+            <ol className="pd-features">
+              {t.features.map((f, i) => <li key={i}>{f}</li>)}
+            </ol>
 
-            {leftTooltips.map((tip, i) => (
-              <div key={i} className={`pd-indicator left ${activeTooltip === `l${i}` ? 'active' : ''}`}
-                style={{ top: `${15 + i * 30}%` }}
-                onClick={e => { e.stopPropagation(); setActiveTooltip(activeTooltip === `l${i}` ? null : `l${i}`); }}>
-                {activeTooltip === `l${i}` && <div className="pd-tooltip">{tip}</div>}
-              </div>
-            ))}
+            <div className="pd-can-wrap" onClick={() => setActiveTooltip(null)}>
+              <img src="images/vernis.webp" alt="Can finishing"
+                onError={e => { e.target.style.display = 'none'; }} />
 
-            {rightTooltips.map((tip, i) => (
-              <div key={i} className={`pd-indicator right ${activeTooltip === `r${i}` ? 'active' : ''}`}
-                style={{ top: `${15 + i * 30}%` }}
-                onClick={e => { e.stopPropagation(); setActiveTooltip(activeTooltip === `r${i}` ? null : `r${i}`); }}>
-                {activeTooltip === `r${i}` && <div className="pd-tooltip">{tip}</div>}
-              </div>
-            ))}
+              {leftTooltips.map((tip, i) => (
+                <div key={i} className={`pd-indicator left ${activeTooltip === `l${i}` ? 'active' : ''}`}
+                  style={{ top: `${15 + i * 30}%` }}
+                  onClick={e => { e.stopPropagation(); setActiveTooltip(activeTooltip === `l${i}` ? null : `l${i}`); }}>
+                  {activeTooltip === `l${i}` && <div className="pd-tooltip">{tip}</div>}
+                </div>
+              ))}
+
+              {rightTooltips.map((tip, i) => (
+                <div key={i} className={`pd-indicator right ${activeTooltip === `r${i}` ? 'active' : ''}`}
+                  style={{ top: `${15 + i * 30}%` }}
+                  onClick={e => { e.stopPropagation(); setActiveTooltip(activeTooltip === `r${i}` ? null : `r${i}`); }}>
+                  {activeTooltip === `r${i}` && <div className="pd-tooltip">{tip}</div>}
+                </div>
+              ))}
+            </div>
+
+            <div className="pd-right-features">
+              <p className="pd-right-label">{t.tooltips.whiteSoft.split('+')[0]}</p>
+              <ul>
+                <li>{t.tooltips.whiteSoft}</li>
+                <li>{t.tooltips.whiteSemi}</li>
+                <li>{t.tooltips.whiteGlossy}</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>

@@ -1,21 +1,50 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { PRODUCTS_DATA, translations } from '../data/data';
 import './ProductsPage.css';
 
 function Modal({ product, lang, onClose, setPage }) {
-  const t = translations[lang].products;
+  const imgRef = useRef(null);
+  const wrapRef = useRef(null);
+
   if (!product) return null;
 
   const shapeName = product.name.split(' ').slice(0, -1).join(' ') || product.name;
+
+  const handleMouseMove = (e) => {
+    if (!imgRef.current || !wrapRef.current) return;
+    const rect = wrapRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    imgRef.current.style.transformOrigin = `${x}% ${y}%`;
+    imgRef.current.style.transform = 'scale(2.5)';
+  };
+
+  const handleMouseLeave = () => {
+    if (!imgRef.current) return;
+    imgRef.current.style.transform = 'scale(1)';
+    imgRef.current.style.transformOrigin = 'center center';
+  };
 
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-box" onClick={e => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>✕</button>
         <div className="modal-content">
-          <div className="modal-img-wrap">
-            <img src={product.img} alt={product.name}
-              onError={e => { e.target.style.display = 'none'; }} />
+          <div
+            className="modal-img-wrap"
+            ref={wrapRef}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+          >
+            <img
+              ref={imgRef}
+              src={product.img}
+              alt={product.name}
+              onError={e => { e.target.style.display = 'none'; }}
+            />
+            <div className="modal-zoom-icon">
+              <i className="bi bi-zoom-in" />
+            </div>
           </div>
           <div className="modal-info">
             <h2>{product.name}</h2>
@@ -41,12 +70,12 @@ function Modal({ product, lang, onClose, setPage }) {
               <button className="modal-btn-primary" onClick={() => { setPage('contact'); onClose(); }}>
                 {lang === 'fr' ? 'Commander maintenant' : 'Order Now'}
               </button>
-               <a
+              <a
                 className="modal-btn-secondary"
-                href={product.pdf}
-                target="_blank"
-                rel="noreferrer"
-              >
+                                href={product.pdf}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
                 <i className="bi bi-file-earmark-pdf" />
                 {lang === 'fr' ? 'Voir les détails' : 'View Details'}
               </a>

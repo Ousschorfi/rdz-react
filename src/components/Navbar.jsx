@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { translations } from '../data/data';
 import './Navbar.css';
 
-function Navbar({ page, setPage, lang, setLang }) {
+function Navbar({ page, setPage, lang, setLang, theme, setTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const t = translations[lang].nav;
@@ -20,7 +20,6 @@ function Navbar({ page, setPage, lang, setLang }) {
       <div className="nav-logo" onClick={() => navigate('home')}>
         <img src="images/logo.png" alt="Reine des Zibans Logo" className="nav-logo-img"
           onError={e => { e.target.style.display = 'none'; }} />
-        <span className="nav-logo-text">RDZ</span>
       </div>
 
       <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
@@ -36,29 +35,40 @@ function Navbar({ page, setPage, lang, setLang }) {
             <button onClick={() => navigate('sustainability')}>{t.sustainability}</button>
           </div>
         </li>
-        <li>
-          <button className={page === 'process' ? 'active' : ''} onClick={() => navigate('process')}>
-            {t.process}
-          </button>
-        </li>
-        <li>
-          <button className={page === 'about' ? 'active' : ''} onClick={() => navigate('about')}>
-            {t.about}
-          </button>
-        </li>
-        <li>
-          <button className={page === 'contact' ? 'active' : ''} onClick={() => navigate('contact')}>
-            {t.contact}
-          </button>
-        </li>
+        <li><button className={page === 'process' ? 'active' : ''} onClick={() => navigate('process')}>{t.process}</button></li>
+        <li><button className={page === 'about' ? 'active' : ''} onClick={() => navigate('about')}>{t.about}</button></li>
+        <li><button className={page === 'contact' ? 'active' : ''} onClick={() => navigate('contact')}>{t.contact}</button></li>
       </ul>
 
       <div className="nav-right">
+        {/* THEME TOGGLE */}
+        <button
+          className="theme-toggle"
+          onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+          title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+        >
+          {theme === 'light' ? (
+            <i className="bi bi-moon-stars-fill" />
+          ) : (
+            <i className="bi bi-sun-fill" />
+          )}
+        </button>
+
+        {/* LANG SWITCHER */}
         <div className="lang-switcher">
-          <button className={lang === 'en' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('en')}>EN</button>
-          <span>|</span>
-          <button className={lang === 'fr' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('fr')}>FR</button>
+          <button className={lang === 'en' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('en')}>
+            🇬🇧 <span className="lang-label">EN</span>
+          </button>
+          <div className="lang-divider" />
+          <button className={lang === 'fr' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('fr')}>
+            🇫🇷 <span className="lang-label">FR</span>
+          </button>
+          <div className="lang-divider" />
+          <button className={lang === 'ar' ? 'lang-btn active' : 'lang-btn'} onClick={() => setLang('ar')}>
+            🇩🇿 <span className="lang-label">AR</span>
+          </button>
         </div>
+
         <div className={`hamburger ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(!menuOpen)}>
           <span /><span /><span />
         </div>
