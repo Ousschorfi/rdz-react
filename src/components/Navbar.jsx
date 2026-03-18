@@ -23,7 +23,7 @@ function Navbar({ page, setPage, lang, setLang, theme, setTheme }) {
           onError={e => { e.target.style.display = 'none'; }} />
       </div>
 
-      <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
+      <ul dir='ltr'className={`nav-links ${menuOpen ? 'open' : ''}`}>
         <li className="dropdown">
           <button
             className={page === 'products' || page === 'sustainability' || page === 'productDetails' ? 'active' : ''}
