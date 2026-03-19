@@ -104,7 +104,7 @@ function ContactPage({ lang }) {
               </div>
 
             <div className="form-row">
-              <div className="form-field">
+              <div  className="form-field">
                 <input type="tel" name="phone" placeholder={t.phonePlaceholder}
                   value={form.phone} onChange={handleChange}
                   className={errors.phone ? 'error' : ''} />
@@ -213,8 +213,34 @@ function ContactPage({ lang }) {
           />
         </div>
       </div>
-    </>
+
+     {/* DECORATIVE CAN BANNER */}
+      <div className="contact-can-banner">
+        <div className="contact-can-banner-inner">
+          <div className="contact-can-text">
+            <span className="section-label">
+              {lang === 'ar' ? 'منتجاتنا' : lang === 'fr' ? 'Nos produits' : 'Our Products'}
+            </span>
+            <h2>
+              {lang === 'ar' ? 'صُنع بدقة، مصمم ليدوم'
+                : lang === 'fr' ? 'Fabriqué avec précision, conçu pour durer'
+                : 'Crafted with Precision, Designed to Last'}
+            </h2>
+            <p>
+              {lang === 'ar' ? 'اكتشف مجموعتنا الكاملة من علب الأيروسول المخصصة.'
+                : lang === 'fr' ? 'Découvrez notre gamme complète de boîtes aérosol sur mesure.'
+                : 'Discover our full range of custom aluminum aerosol cans.'}
+            </p>
+          </div>
+          <div className="contact-can-img">
+            <img src="images/hero_can_1.webp" alt="RDZ Premium Can"
+              onError={e => { e.target.style.display = 'none'; }} />
+          </div>
+        </div>
+      </div>
+    </> 
   );
+
 }
 
 export default ContactPage;

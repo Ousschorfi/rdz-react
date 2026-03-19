@@ -63,64 +63,24 @@ function Lightbox({ item, items, onClose }) {
   return (
     <div className="lb-overlay" onClick={onClose}>
       <div className="lb-box" onClick={e => e.stopPropagation()}>
-
-        {/* Close */}
-        <button className="lb-close" onClick={onClose}>
-          <i className="bi bi-x-lg" />
-        </button>
-
-        {/* Counter */}
+        <button className="lb-close" onClick={onClose}><i className="bi bi-x-lg" /></button>
         <div className="lb-counter">{current + 1} / {items.length}</div>
-
-        {/* Prev */}
-        <button
-          className="lb-nav lb-prev"
-          onClick={() => setCurrent(c => Math.max(c - 1, 0))}
-          disabled={current === 0}
-        >
+        <button className="lb-nav lb-prev" onClick={() => setCurrent(c => Math.max(c - 1, 0))} disabled={current === 0}>
           <i className="bi bi-chevron-left" />
         </button>
-
-        {/* Image */}
-        <div
-          className="lb-img-wrap"
-          ref={wrapRef}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
-          <img
-            ref={imgRef}
-            src={currentItem.img}
-            alt={currentItem.label}
-            onError={e => { e.target.style.display = 'none'; }}
-          />
-          <div className="lb-zoom-hint">
-            <i className="bi bi-zoom-in" />
-          </div>
+        <div className="lb-img-wrap" ref={wrapRef} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+          <img ref={imgRef} src={currentItem.img} alt={currentItem.label}
+            onError={e => { e.target.style.display = 'none'; }} />
+          <div className="lb-zoom-hint"><i className="bi bi-zoom-in" /></div>
         </div>
-
-        {/* Next */}
-        <button
-          className="lb-nav lb-next"
-          onClick={() => setCurrent(c => Math.min(c + 1, items.length - 1))}
-          disabled={current === items.length - 1}
-        >
+        <button className="lb-nav lb-next" onClick={() => setCurrent(c => Math.min(c + 1, items.length - 1))} disabled={current === items.length - 1}>
           <i className="bi bi-chevron-right" />
         </button>
-
-        {/* Label */}
         <div className="lb-label">{currentItem.label}</div>
-
-        {/* Thumbnails */}
         <div className="lb-thumbs">
           {items.map((item, i) => (
-            <div
-              key={i}
-              className={`lb-thumb ${i === current ? 'active' : ''}`}
-              onClick={() => setCurrent(i)}
-            >
-              <img src={item.img} alt={item.label}
-                onError={e => { e.target.style.display = 'none'; }} />
+            <div key={i} className={`lb-thumb ${i === current ? 'active' : ''}`} onClick={() => setCurrent(i)}>
+              <img src={item.img} alt={item.label} onError={e => { e.target.style.display = 'none'; }} />
             </div>
           ))}
         </div>
@@ -132,47 +92,105 @@ function Lightbox({ item, items, onClose }) {
 function ShapesGrid({ lang }) {
   const [activeDiam, setActiveDiam] = useState(45);
   const [lightboxItem, setLightboxItem] = useState(null);
-
   const items = activeDiam === 45 ? DIAM_45 : DIAM_53;
 
   return (
     <div className="shapes-section">
-      {lightboxItem && (
-        <Lightbox
-          item={lightboxItem}
-          items={items}
-          onClose={() => setLightboxItem(null)}
-        />
-      )}
-
+      {lightboxItem && <Lightbox item={lightboxItem} items={items} onClose={() => setLightboxItem(null)} />}
       <div className="shapes-tabs">
-        <button
-          className={`shapes-tab ${activeDiam === 45 ? 'active' : ''}`}
-          onClick={() => setActiveDiam(45)}
-        >
+        <button className={`shapes-tab ${activeDiam === 45 ? 'active' : ''}`} onClick={() => setActiveDiam(45)}>
           Ø 45 mm
           <span>{DIAM_45.length} {lang === 'ar' ? 'شكل' : lang === 'fr' ? 'formes' : 'shapes'}</span>
         </button>
-        <button
-          className={`shapes-tab ${activeDiam === 53 ? 'active' : ''}`}
-          onClick={() => setActiveDiam(53)}
-        >
+        <button className={`shapes-tab ${activeDiam === 53 ? 'active' : ''}`} onClick={() => setActiveDiam(53)}>
           Ø 53 mm
           <span>{DIAM_53.length} {lang === 'ar' ? 'شكل' : lang === 'fr' ? 'formes' : 'shapes'}</span>
         </button>
       </div>
-
       <div className="shapes-grid">
         {items.map((p, i) => (
           <div key={i} className="shape-card" onClick={() => setLightboxItem(p)}>
             <div className="shape-card-img">
-              <img src={p.img} alt={p.label} loading="lazy"
-                onError={e => { e.target.style.display = 'none'; }} />
-              <div className="shape-card-overlay">
-                <i className="bi bi-arrows-fullscreen" />
-              </div>
+              <img src={p.img} alt={p.label} loading="lazy" onError={e => { e.target.style.display = 'none'; }} />
+              <div className="shape-card-overlay"><i className="bi bi-arrows-fullscreen" /></div>
             </div>
             <p>{p.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CanAssembly({ lang }) {
+  const [visibleParts, setVisibleParts] = useState([]);
+  const sectionRef = useRef(null);
+
+  const parts = [
+    { img: 'images/valve_cap.webp', label: lang === 'ar' ? 'غطاء الصمام' : lang === 'fr' ? 'Capuchon de valve' : 'Valve Cap' },
+    { img: 'images/gasket.webp', label: lang === 'ar' ? 'الحلقة المانعة للتسرب' : lang === 'fr' ? 'Joint' : 'Gasket' },
+    { img: 'images/stem.webp', label: lang === 'ar' ? 'عمود الصمام' : lang === 'fr' ? 'Tige' : 'Stem' },
+    { img: 'images/spring.webp', label: lang === 'ar' ? 'الزنبرك' : lang === 'fr' ? 'Ressort' : 'Spring' },
+    { img: 'images/body.webp', label: lang === 'ar' ? 'جسم العلبة' : lang === 'fr' ? 'Corps' : 'Can Body' },
+  ];
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          parts.forEach((_, i) => {
+            setTimeout(() => {
+              setVisibleParts(prev => [...prev, i]);
+            }, i * 350);
+          });
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="can-assembly-section" ref={sectionRef}>
+      <div className="can-assembly-header">
+        <span className="section-label">
+          {lang === 'ar' ? 'تركيبة العلبة' : lang === 'fr' ? 'Anatomie de la boîte' : 'Can Anatomy'}
+        </span>
+        <h2>
+          {lang === 'ar' ? 'مكونات علبة الأيروسول'
+            : lang === 'fr' ? "Composants d'une boîte aérosol"
+            : 'Inside the Aerosol Can'}
+        </h2>
+        <p>
+          {lang === 'ar' ? 'كل علبة أيروسول تتكون من مكونات دقيقة مصممة للعمل معاً بشكل مثالي.'
+            : lang === 'fr' ? 'Chaque boîte aérosol est composée de pièces de précision.'
+            : 'Every aerosol can is built from precision components engineered to work together.'}
+        </p>
+      </div>
+
+      <div className="can-assembly-parts-wrap">
+        {parts.map((part, i) => (
+          <div
+            key={i}
+            className={`ca-part ${visibleParts.includes(i) ? 'visible' : ''}`}
+            style={{ '--i': i }}
+          >
+            <div className="ca-part-img-wrap">
+              <img
+                src={part.img}
+                alt={part.label}
+                onError={e => { e.target.style.display = 'none'; }}
+              />
+            </div>
+            <div className="ca-part-connector">
+              {i < parts.length - 1 && <div className="ca-connector-line" />}
+            </div>
+            <div className="ca-part-label">
+              <span className="ca-part-num">0{i + 1}</span>
+              <span>{part.label}</span>
+            </div>
           </div>
         ))}
       </div>
@@ -201,13 +219,14 @@ function ProductDetailsPage({ lang }) {
       <div className="pd-section">
         <h2 className="pd-section-title">{t.shapesTitle}</h2>
         <ShapesGrid lang={lang} />
-
         <h2 className="pd-section-title" style={{ marginTop: 60 }}>{t.heightTitle}</h2>
         <div className="pd-graph">
           <img src="images/GRAPHE-600x338.webp" alt={t.heightTitle}
             onError={e => { e.target.style.display = 'none'; }} />
         </div>
       </div>
+
+      <CanAssembly lang={lang} />
 
       <section className="pd-printing">
         <div className="pd-printing-inner">
@@ -217,12 +236,10 @@ function ProductDetailsPage({ lang }) {
             <ol className="pd-features">
               {t.features.map((f, i) => <li key={i}>{f}</li>)}
             </ol>
-
             <div className="pd-can-wrap" onClick={() => setActiveTooltip(null)}>
               <img src="images/vernis.webp" alt="Can finishing"
                 onError={e => { e.target.style.display = 'none'; }} />
             </div>
-
             <div className="pd-right-features">
               <ul>
                 <li>{t.tooltips.whiteSoft}</li>

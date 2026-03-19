@@ -219,4 +219,116 @@
   cursor: not-allowed;
   transform: none;
 }
+/* CAN BANNER */
+.contact-can-banner {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-can-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(192,57,43,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-can-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.contact-can-banner-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-end;
+  gap: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-can-text {
+  padding: 60px 0;
+}
+
+.contact-can-text .section-label {
+  color: var(--red);
+}
+
+.contact-can-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 48px);
+  color: #fff;
+  margin: 12px 0 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.contact-can-text p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+.contact-can-img {
+  display: flex;
+  align-items: flex-end;
+  height: 280px;
+}
+
+.contact-can-img img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 -10px 40px rgba(192,57,43,0.2));
+  transition: transform 0.5s ease;
+}
+
+.contact-can-img img:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+/* Decorative dots */
+.contact-can-banner-inner::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  right: 260px;
+  width: 80px;
+  height: 80px;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .contact-can-banner-inner {
+    grid-template-columns: 1fr;
+    padding: 40px 20px 0;
+    gap: 20px;
+  }
+
+  .contact-can-text {
+    padding: 0;
+  }
+
+  .contact-can-img {
+    height: 200px;
+    justify-content: center;
+  }
+}
 
