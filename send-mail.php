@@ -42,7 +42,7 @@ Message:
 $message
 ";
 
-$headers  = "From: no-reply@rdz-aerosol.com\r\n";
+$headers  = "From: info@rdz-aerosol.com\r\n";
 $headers .= "Reply-To: $email\r\n";
 $headers .= "X-Mailer: PHP/" . phpversion();
 
