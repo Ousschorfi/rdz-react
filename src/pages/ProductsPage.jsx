@@ -60,24 +60,41 @@ function Modal({ product, lang, onClose, setPage }) {
             <h2>{product.name}</h2>
             <div className="modal-specs">
               <div className="modal-spec">
-                <span className="spec-label">{lang === 'fr' ? 'Diamètre' : lang === 'ar' ? 'القطر' : 'Diameter'}</span>
+                <span className="spec-label">
+                  {lang === 'fr' ? 'Diamètre' : lang === 'ar' ? 'القطر' : 'Diameter'}
+                </span>
                 <span className="spec-value">{product.diameter} mm</span>
               </div>
               <div className="modal-spec">
-                <span className="spec-label">{lang === 'fr' ? 'Hauteur' : lang === 'ar' ? 'الارتفاع' : 'Height'}</span>
+                <span className="spec-label">
+                  {lang === 'fr' ? 'Hauteur' : lang === 'ar' ? 'الارتفاع' : 'Height'}
+                </span>
                 <span className="spec-value">{product.height} mm</span>
               </div>
               <div className="modal-spec">
-                <span className="spec-label">{lang === 'fr' ? 'Forme' : lang === 'ar' ? 'الشكل' : 'Shape'}</span>
+                <span className="spec-label">
+                  {lang === 'fr' ? 'Forme' : lang === 'ar' ? 'الشكل' : 'Shape'}
+                </span>
                 <span className="spec-value">{shapeName}</span>
               </div>
               <div className="modal-spec">
-                <span className="spec-label">{lang === 'fr' ? 'Matériau' : lang === 'ar' ? 'المادة' : 'Material'}</span>
-                <span className="spec-value">{lang === 'fr' ? 'Aluminium monobloc' : lang === 'ar' ? 'ألومنيوم أحادي' : 'Monobloc Aluminum'}</span>
+                <span className="spec-label">
+                  {lang === 'fr' ? 'Matériau' : lang === 'ar' ? 'المادة' : 'Material'}
+                </span>
+                <span className="spec-value">
+                  {lang === 'fr'
+                    ? 'Aluminium monobloc'
+                    : lang === 'ar'
+                    ? 'ألومنيوم أحادي'
+                    : 'Monobloc Aluminum'}
+                </span>
               </div>
             </div>
             <div className="modal-actions">
-              <button className="modal-btn-primary" onClick={() => { setPage('contact'); onClose(); }}>
+              <button
+                className="modal-btn-primary"
+                onClick={() => { setPage('contact'); onClose(); }}
+              >
                 {lang === 'fr' ? 'Commander maintenant' : lang === 'ar' ? 'اطلب الآن' : 'Order Now'}
               </button>
               <a
@@ -103,12 +120,21 @@ function ProductsPage({ lang, setPage }) {
   const [selectedDiameters, setSelectedDiameters] = useState([]);
   const [selectedHeights, setSelectedHeights] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [openSections, setOpenSections] = useState({
+    name: true,
+    diameter: true,
+    height: true,
+  });
+
   const t = translations[lang].products;
 
   const allNames = [...new Set(PRODUCTS_DATA.map(p => {
     const parts = p.name.split(' ');
-    if (p.name.startsWith('Flat shape') || p.name.startsWith('Gorge shape') || p.name.startsWith('Round shape'))
-      return parts.slice(0, 3).join(' ');
+    if (
+      p.name.startsWith('Flat shape') ||
+      p.name.startsWith('Gorge shape') ||
+      p.name.startsWith('Round shape')
+    ) return parts.slice(0, 3).join(' ');
     if (p.name.startsWith('Oval')) return 'Oval';
     return parts[0];
   }))].sort();
@@ -117,6 +143,9 @@ function ProductsPage({ lang, setPage }) {
 
   const toggleFilter = (arr, setArr, val) =>
     setArr(arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val]);
+
+  const toggleSection = (key) =>
+    setOpenSections(prev => ({ ...prev, [key]: !prev[key] }));
 
   const resetAll = () => {
     setSelectedNames([]);
@@ -128,19 +157,31 @@ function ProductsPage({ lang, setPage }) {
   const filtered = PRODUCTS_DATA.filter(p => {
     const s = search.toLowerCase();
     const matchSearch = !s || p.name.toLowerCase().includes(s);
-    const matchName = selectedNames.length === 0 || selectedNames.some(n => p.name.toLowerCase().includes(n.toLowerCase()));
-    const matchDiam = selectedDiameters.length === 0 || selectedDiameters.includes(String(p.diameter));
-    const matchH = selectedHeights.length === 0 || selectedHeights.includes(String(p.height));
+    const matchName =
+      selectedNames.length === 0 ||
+      selectedNames.some(n => p.name.toLowerCase().includes(n.toLowerCase()));
+    const matchDiam =
+      selectedDiameters.length === 0 || selectedDiameters.includes(String(p.diameter));
+    const matchH =
+      selectedHeights.length === 0 || selectedHeights.includes(String(p.height));
     return matchSearch && matchName && matchDiam && matchH;
   });
 
   return (
     <>
-      <Modal product={selectedProduct} lang={lang} onClose={() => setSelectedProduct(null)} setPage={setPage} />
+      <Modal
+        product={selectedProduct}
+        lang={lang}
+        onClose={() => setSelectedProduct(null)}
+        setPage={setPage}
+      />
 
       <div className="inner-hero">
-        <img src="images/product_banner.webp" alt="Products"
-          onError={e => { e.target.style.background = '#0d1f4e'; }} />
+        <img
+          src="images/product_banner.webp"
+          alt="Products"
+          onError={e => { e.target.style.background = '#0d1f4e'; }}
+        />
         <div className="inner-hero-text">
           <h2>{t.heroTitle}</h2>
           <div className="breadcrumb">{t.breadcrumb}</div>
@@ -157,42 +198,89 @@ function ProductsPage({ lang, setPage }) {
             <h3>{t.filtersTitle}</h3>
             <button className="filter-reset" onClick={resetAll}>{t.resetAll}</button>
           </div>
+
+          {/* Product Name */}
           <div className="filter-group">
-            <h4>{t.filterName}</h4>
-            {allNames.map(n => (
-              <label key={n} className="filter-label">
-                <input type="checkbox" checked={selectedNames.includes(n)}
-                  onChange={() => toggleFilter(selectedNames, setSelectedNames, n)} />
-                {n}
-              </label>
-            ))}
+            <button
+              className="filter-group-toggle"
+              onClick={() => toggleSection('name')}
+              aria-expanded={openSections.name}
+            >
+              <h4>{t.filterName}</h4>
+              <i className={`bi bi-chevron-${openSections.name ? 'up' : 'down'}`} />
+            </button>
+            <div className={`filter-group-body ${openSections.name ? 'open' : ''}`}>
+              {allNames.map(n => (
+                <label key={n} className="filter-label">
+                  <input
+                    type="checkbox"
+                    checked={selectedNames.includes(n)}
+                    onChange={() => toggleFilter(selectedNames, setSelectedNames, n)}
+                  />
+                  {n}
+                </label>
+              ))}
+            </div>
           </div>
+
+          {/* Diameter */}
           <div className="filter-group">
-            <h4>{t.filterDiam}</h4>
-            {['45', '53'].map(d => (
-              <label key={d} className="filter-label">
-                <input type="checkbox" checked={selectedDiameters.includes(d)}
-                  onChange={() => toggleFilter(selectedDiameters, setSelectedDiameters, d)} />
-                {d} mm
-              </label>
-            ))}
+            <button
+              className="filter-group-toggle"
+              onClick={() => toggleSection('diameter')}
+              aria-expanded={openSections.diameter}
+            >
+              <h4>{t.filterDiam}</h4>
+              <i className={`bi bi-chevron-${openSections.diameter ? 'up' : 'down'}`} />
+            </button>
+            <div className={`filter-group-body ${openSections.diameter ? 'open' : ''}`}>
+              {['45', '53'].map(d => (
+                <label key={d} className="filter-label">
+                  <input
+                    type="checkbox"
+                    checked={selectedDiameters.includes(d)}
+                    onChange={() => toggleFilter(selectedDiameters, setSelectedDiameters, d)}
+                  />
+                  {d} mm
+                </label>
+              ))}
+            </div>
           </div>
+
+          {/* Height */}
           <div className="filter-group">
-            <h4>{t.filterHeight}</h4>
-            {allHeights.map(h => (
-              <label key={h} className="filter-label">
-                <input type="checkbox" checked={selectedHeights.includes(String(h))}
-                  onChange={() => toggleFilter(selectedHeights, setSelectedHeights, String(h))} />
-                {h} mm
-              </label>
-            ))}
+            <button
+              className="filter-group-toggle"
+              onClick={() => toggleSection('height')}
+              aria-expanded={openSections.height}
+            >
+              <h4>{t.filterHeight}</h4>
+              <i className={`bi bi-chevron-${openSections.height ? 'up' : 'down'}`} />
+            </button>
+            <div className={`filter-group-body ${openSections.height ? 'open' : ''}`}>
+              {allHeights.map(h => (
+                <label key={h} className="filter-label">
+                  <input
+                    type="checkbox"
+                    checked={selectedHeights.includes(String(h))}
+                    onChange={() => toggleFilter(selectedHeights, setSelectedHeights, String(h))}
+                  />
+                  {h} mm
+                </label>
+              ))}
+            </div>
           </div>
         </aside>
 
         <div className="products-content">
           <div className="products-search-bar">
-            <input type="text" placeholder={t.searchPlaceholder} value={search}
-              onChange={e => setSearch(e.target.value)} className="search-input" />
+            <input
+              type="text"
+              placeholder={t.searchPlaceholder}
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              className="search-input"
+            />
             <span className="results-count">{t.resultsFound(filtered.length)}</span>
           </div>
 
@@ -200,8 +288,12 @@ function ProductsPage({ lang, setPage }) {
             {filtered.map((p, i) => (
               <div key={i} className="product-card" onClick={() => setSelectedProduct(p)}>
                 <div className="product-card-img">
-                  <img src={p.img} alt={p.name} loading="lazy"
-                    onError={e => { e.target.style.display = 'none'; }} />
+                  <img
+                    src={p.img}
+                    alt={p.name}
+                    loading="lazy"
+                    onError={e => { e.target.style.display = 'none'; }}
+                  />
                   <div className="product-card-overlay">
                     <i className="bi bi-zoom-in" />
                   </div>
@@ -212,6 +304,7 @@ function ProductsPage({ lang, setPage }) {
                 </div>
               </div>
             ))}
+
             {filtered.length === 0 && (
               <div className="no-results">
                 <i className="bi bi-search" style={{ fontSize: 32, marginBottom: 12, display: 'block' }} />
