@@ -1,4 +1,3 @@
-
 import './FloatingContact.css';
 import { labels } from '../data/data';
 import { useState, useEffect } from 'react';
@@ -6,10 +5,9 @@ import { useState, useEffect } from 'react';
 function FloatingContact({ lang }) {
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', notes: '' });
   const [errors, setErrors] = useState({});
-
-  
 
   const t = labels[lang] || labels.en;
 
@@ -26,14 +24,49 @@ function FloatingContact({ lang }) {
     return () => window.removeEventListener('keydown', handleKey);
   }, [open]);
 
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault();
     const errs = {};
     if (!form.firstName.trim()) errs.firstName = '!';
     if (!form.lastName.trim()) errs.lastName = '!';
     if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) errs.email = '!';
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
-    setSent(true);
+
+    setSubmitting(true);
+
+    try {
+      const res = await fetch('/send-mail.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:    `${form.firstName} ${form.lastName}`,
+          email:   form.email,
+          phone:   '—',
+          product: '—',
+          role:    '—',
+          message: form.notes || '(no message)',
+        }),
+      });
+
+      const result = await res.json();
+
+      if (result.success) {
+        setSent(true);
+      } else {
+        throw new Error(result.message || 'Server error');
+      }
+    } catch (err) {
+      console.error('FloatingContact error:', err);
+      setErrors({
+        email: lang === 'ar'
+          ? '⚠ فشل الإرسال، حاول مرة أخرى.'
+          : lang === 'fr'
+          ? '⚠ Échec de l\'envoi, réessayez.'
+          : '⚠ Failed to send, please try again.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleClose = () => {
@@ -69,7 +102,7 @@ function FloatingContact({ lang }) {
                 type="text" name="lastName"
                 placeholder={t.lastName}
                 value={form.lastName} onChange={handleChange}
-               dir="ltr"  className={errors.lastName ? 'error' : ''}
+                dir="ltr" className={errors.lastName ? 'error' : ''}
               />
               <input
                 type="email" name="email"
@@ -78,13 +111,19 @@ function FloatingContact({ lang }) {
                 dir="ltr"
                 className={errors.email ? 'error' : ''}
               />
+              {errors.email && <span style={{ color: 'red', fontSize: 12 }}>{errors.email}</span>}
               <textarea
                 name="notes"
                 placeholder={t.notes}
                 value={form.notes} onChange={handleChange}
                 rows={4}
               />
-              <button type="submit" className="fc-submit">{t.submit}</button>
+              <button type="submit" className="fc-submit" disabled={submitting}>
+                {submitting
+                  ? (lang === 'ar' ? 'جارٍ الإرسال...' : lang === 'fr' ? 'Envoi...' : 'Sending...')
+                  : t.submit
+                }
+              </button>
             </form>
           </>
         )}

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { CONTACT_PRODUCTS, translations } from '../data/data';
 import './ContactPage.css';
 
-const RECAPTCHA_SITE_KEY = '6LfhOI4sAAAAADRuJAnu3FfRm1oc42-zehj2HKwB'; // Replace el key ya wissam with your actual reCAPTCHA v3 site key
+const RECAPTCHA_SITE_KEY = '6LfQSTosAAAAADc5jXmOZlPwzgerAyhwwzph-l9Z'; 
 
 function ContactPage({ lang }) {
   const t = translations[lang].contact;
@@ -29,38 +29,60 @@ function ContactPage({ lang }) {
     };
 
   const handleSubmit = useCallback(async (e) => {
-    e.preventDefault();
-    const errs = validate();
-    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+  e.preventDefault();
+  const errs = validate();
+  if (Object.keys(errs).length > 0) { setErrors(errs); return; }
 
-    setSubmitting(true);
+  setSubmitting(true);
 
-    try {
-      // Get reCAPTCHA v3 token
-      const token = await new Promise((resolve, reject) => {
-        if (!window.grecaptcha) {
-          reject(new Error('reCAPTCHA not loaded'));
-          return;
-        }
-        window.grecaptcha.ready(() => {
-          window.grecaptcha
-            .execute(RECAPTCHA_SITE_KEY, { action: 'contact_form' })
-            .then(resolve)
-            .catch(reject);
-        });
+  try {
+    // Get reCAPTCHA v3 token
+    const token = await new Promise((resolve, reject) => {
+      if (!window.grecaptcha) { reject(new Error('reCAPTCHA not loaded')); return; }
+      window.grecaptcha.ready(() => {
+        window.grecaptcha
+          .execute(RECAPTCHA_SITE_KEY, { action: 'contact_form' })
+          .then(resolve)
+          .catch(reject);
       });
+    });
 
-      console.log('reCAPTCHA token:', token);
-      setSent(true);
+    // Send to your PHP script
+    const res = await fetch('/send-mail.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name:    form.name,
+        email:   form.email,
+        phone:   form.phone,
+        product: form.product,
+        role:    form.role,
+        message: form.message,
+        recaptcha_token: token,
+      }),
+    });
 
-    } catch (err) {
-      console.error('reCAPTCHA error:', err);
+    const result = await res.json();
+
+    if (result.success) {
       setSent(true);
-    } finally {
-      setSubmitting(false);
+    } else {
+      throw new Error(result.message || 'Server error');
     }
-  }, [form, lang]);
 
+  } catch (err) {
+    console.error('Submit error:', err);
+    setErrors({
+      message: lang === 'ar'
+        ? 'فشل الإرسال. يرجى المحاولة مرة أخرى.'
+        : lang === 'fr'
+        ? "L'envoi a échoué. Veuillez réessayer."
+        : 'Failed to send. Please try again.',
+    });
+  } finally {
+    setSubmitting(false);
+  }
+}, [form, lang]);
   return (
     <>
       <div className="inner-hero">
