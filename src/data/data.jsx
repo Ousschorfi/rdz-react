@@ -5,8 +5,8 @@ export const translations = {
       productsDetails: 'Products details',
       sustainability: 'Sustainability',
       process: 'Process',
-      about: 'About',
-      contact: 'Contact',
+      about: 'About us',
+      contact: 'Contact us',
     },
     home: {
       heroTitle1: "Welcome to North Africa's",
@@ -93,7 +93,7 @@ export const translations = {
     nav: {
       products: 'Produits', productsDetails: 'Détails des produits',
       sustainability: 'Durabilité', process: 'Processus',
-      about: 'À propos', contact: 'Contact',
+      about: 'À propos', contact: 'Contactez-nous',
     },
     home: {
       heroTitle1: 'Bienvenue chez le leader',

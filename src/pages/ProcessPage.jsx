@@ -58,19 +58,19 @@ function ProcessPage({ setPage, lang }) {
           <div className="process-stats">
             <div className="process-stat">
               <span className="process-stat-value">5</span>
-              <span className="process-stat-label">{lang === 'fr' ? 'Étapes' : 'Steps'}</span>
+              <span className="process-stat-label">{lang === 'fr' ? 'Étapes' : lang === 'ar' ? 'خطوات' : 'Steps'}</span>
             </div>
             <div className="process-stat">
               <span className="process-stat-value">400T</span>
-              <span className="process-stat-label">{lang === 'fr' ? 'Force de presse' : 'Press Force'}</span>
+              <span className="process-stat-label">{lang === 'fr' ? 'Force de presse' : lang === 'ar' ? 'قوة الضغط' : 'Press Force'}</span>
             </div>
             <div className="process-stat">
               <span className="process-stat-value">80°C</span>
-              <span className="process-stat-label">{lang === 'fr' ? 'Lavage' : 'Wash Temp'}</span>
+              <span className="process-stat-label">{lang === 'fr' ? 'Lavage' : lang === 'ar' ? 'درجة الغسيل' : 'Wash Temp'}</span>
             </div>
             <div className="process-stat">
               <span className="process-stat-value">9</span>
-              <span className="process-stat-label">{lang === 'fr' ? 'Couleurs' : 'Colors'}</span>
+              <span className="process-stat-label">{lang === 'fr' ? 'Couleurs' : lang === 'ar' ? 'الألوان' : 'Colors'}</span>
             </div>
           </div>
         </div>
