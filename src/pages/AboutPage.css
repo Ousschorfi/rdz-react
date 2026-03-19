@@ -261,3 +261,325 @@
 .about-text {
   position: relative;
 }
+/* ===== STORY DECORATIONS ===== */
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-deco-quote {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-family: var(--font-display);
+  font-size: 200px;
+  line-height: 1;
+  color: rgba(13, 31, 78, 0.04);
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+[data-theme="dark"] .about-deco-quote {
+  color: rgba(255,255,255,0.03);
+}
+
+.about-deco-dots {
+  position: absolute;
+  bottom: 40px;
+  right: 20px;
+  width: 100px;
+  height: 100px;
+  background-image: radial-gradient(circle, rgba(192,57,43,0.2) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.about-deco-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(192,57,43,0.08), transparent);
+  pointer-events: none;
+}
+
+/* IMAGE WRAP */
+.about-img-wrap {
+  position: relative;
+}
+
+.about-img-wrap img {
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.about-img-frame {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  opacity: 0.3;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.about-img-badge {
+  position: absolute;
+  bottom: 24px;
+  left: -20px;
+  background: var(--navy);
+  color: #fff;
+  padding: 16px 20px;
+  z-index: 3;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.about-badge-year {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+
+.about-badge-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+}
+
+/* STATS BAR */
+.about-stats-bar {
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-stats-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(192,57,43,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.about-stat {
+  padding: 40px 24px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+  transition: background 0.3s;
+}
+
+.about-stat:last-child {
+  border-right: none;
+}
+
+.about-stat:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.about-stat::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.3s;
+}
+
+.about-stat:hover::before {
+  width: 60%;
+}
+
+.about-stat-value {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.about-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+/* MISSIONS DECORATIONS */
+.missions-section {
+  background: #fafaf8;
+  padding: 60px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .missions-section {
+  background: #151515;
+}
+
+.missions-deco-dots {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  width: 80px;
+  height: 80px;
+  background-image: radial-gradient(circle, rgba(13,31,78,0.1) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .missions-deco-dots {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+}
+
+.mission-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--red);
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+/* FAQ DECORATIONS */
+.faq-section {
+  background: var(--navy);
+  padding: 80px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-deco-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.faq-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--red);
+  margin-right: 12px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.faq-q {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  gap: 12px;
+}
+
+/* TEAM DECORATIONS */
+.team-section {
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.team-deco-dots {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(circle, rgba(13,31,78,0.08) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .team-deco-dots {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1.5px, transparent 1.5px);
+}
+
+.team-card-icon {
+  font-size: 20px;
+  color: var(--red);
+  margin-bottom: 8px;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.team-card:hover .team-card-icon {
+  opacity: 1;
+}
+
+.manager-icon {
+  font-size: 32px;
+  color: var(--red);
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    padding: 48px 20px;
+  }
+
+  .about-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-stat {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .about-img-badge {
+    left: 10px;
+  }
+
+  .missions-section {
+    padding: 48px 20px;
+  }
+
+  .faq-section {
+    padding: 60px 20px;
+  }
+
+  .team-section {
+    padding: 60px 20px;
+  }
+}
