@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { CONTACT_PRODUCTS, translations } from '../data/data';
 import './ContactPage.css';
 
-const RECAPTCHA_SITE_KEY = '6LfQSTosAAAAADc5jXmOZlPwzgerAyhwwzph-l9Z'; 
+const RECAPTCHA_SITE_KEY = '6Ld8pY8sAAAAAHfWk5WnKIbx_fDosrY_A8hwO_I_'; 
 
 function ContactPage({ lang }) {
   const t = translations[lang].contact;
@@ -255,7 +255,7 @@ function ContactPage({ lang }) {
             </p>
           </div>
           <div className="contact-can-img">
-            <img src="images/hero_can_1.webp" alt="RDZ Premium Can"
+            <img src="images/products/05.webp" alt="RDZ Premium Can"
               onError={e => { e.target.style.display = 'none'; }} />
           </div>
         </div>

@@ -60,20 +60,6 @@ return (
         </div>
       </div>
 
-      {/* STATS BAR */}
-      <div className="about-stats-bar">
-        {[
-          { value: '45+', label: lang === 'fr' ? 'Produits' : lang === 'ar' ? 'منتج' : 'Products' },
-          { value: '9', label: lang === 'fr' ? 'Couleurs Pantone' : lang === 'ar' ? 'ألوان بانتون' : 'Pantone Colors' },
-          { value: '20K+', label: lang === 'fr' ? 'MOQ par produit' : lang === 'ar' ? 'الحد الأدنى للطلب' : 'MOQ per product' },
-          { value: '100%', label: lang === 'fr' ? 'Aluminium' : lang === 'ar' ? 'ألومنيوم' : 'Aluminum' },
-        ].map((s, i) => (
-          <div key={i} className="about-stat">
-            <div className="about-stat-value">{s.value}</div>
-            <div className="about-stat-label">{s.label}</div>
-          </div>
-        ))}
-      </div>
 
       {/* MISSIONS */}
       <div className="missions-section">

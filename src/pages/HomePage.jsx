@@ -69,26 +69,12 @@ function HomePage({ setPage, lang }) {
                 </button>
               </div>
 
-              <div className="hero-stats">
-                <div>
-                  <div className="hero-stat-value">45+</div>
-                  <div className="hero-stat-label">{lang === 'fr' ? 'Produits' : 'Products'}</div>
-                </div>
-                <div>
-                  <div className="hero-stat-value">2021</div>
-                  <div className="hero-stat-label">{lang === 'fr' ? 'Fondée' : 'Founded'}</div>
-                </div>
-                <div>
-                  <div className="hero-stat-value">9</div>
-                  <div className="hero-stat-label">{lang === 'fr' ? 'Couleurs Pantone' : 'Pantone Colors'}</div>
-                </div>
-              </div>
 
             </div>
             <div dir='ltr' className="hero-cans">
-              <img className="can1" src="images/hero_can_1.webp" alt="RDZ Aerosol Can"
+              <img className="can1" src="images/products/05.webp" alt="RDZ Aerosol Can"
                 onError={e => { e.target.style.display = 'none'; }} />
-              <img className="can2" src="images/hero_can_2.webp" alt="RDZ Aerosol Can"
+              <img className="can2" src="images/products/03.webp" alt="RDZ Aerosol Can"
                 onError={e => { e.target.style.display = 'none'; }} />
             </div>
           </div>
