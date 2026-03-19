@@ -127,11 +127,41 @@ function CanAssembly({ lang }) {
   const sectionRef = useRef(null);
 
   const parts = [
-    { img: 'images/valve_cap.webp', label: lang === 'ar' ? 'غطاء الصمام' : lang === 'fr' ? 'Capuchon de valve' : 'Valve Cap' },
-    { img: 'images/gasket.webp', label: lang === 'ar' ? 'الحلقة المانعة للتسرب' : lang === 'fr' ? 'Joint' : 'Gasket' },
-    { img: 'images/stem.webp', label: lang === 'ar' ? 'عمود الصمام' : lang === 'fr' ? 'Tige' : 'Stem' },
-    { img: 'images/spring.webp', label: lang === 'ar' ? 'الزنبرك' : lang === 'fr' ? 'Ressort' : 'Spring' },
-    { img: 'images/body.webp', label: lang === 'ar' ? 'جسم العلبة' : lang === 'fr' ? 'Corps' : 'Can Body' },
+    {
+      img: 'images/valve_cap.webp',
+      fallback: '🔵',
+      label: lang === 'ar' ? 'غطاء الصمام' : lang === 'fr' ? 'Capuchon de valve' : 'Valve Cap',
+      delay: 0,
+      offsetY: -120,
+    },
+    {
+      img: 'images/gasket.webp',
+      fallback: '⭕',
+      label: lang === 'ar' ? 'الحلقة المانعة للتسرب' : lang === 'fr' ? 'Joint' : 'Gasket',
+      delay: 1,
+      offsetY: -90,
+    },
+    {
+      img: 'images/stem.webp',
+      fallback: '➕',
+      label: lang === 'ar' ? 'عمود الصمام' : lang === 'fr' ? 'Tige' : 'Stem',
+      delay: 2,
+      offsetY: -60,
+    },
+    {
+      img: 'images/spring.webp',
+      fallback: '🌀',
+      label: lang === 'ar' ? 'الزنبرك' : lang === 'fr' ? 'Ressort' : 'Spring',
+      delay: 3,
+      offsetY: -30,
+    },
+    {
+      img: 'images/body.webp',
+      fallback: '🟡',
+      label: lang === 'ar' ? 'جسم العلبة' : lang === 'fr' ? 'Corps' : 'Can Body',
+      delay: 4,
+      offsetY: 0,
+    },
   ];
 
   useEffect(() => {
@@ -141,12 +171,12 @@ function CanAssembly({ lang }) {
           parts.forEach((_, i) => {
             setTimeout(() => {
               setVisibleParts(prev => [...prev, i]);
-            }, i * 350);
+            }, i * 400);
           });
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.3 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -154,45 +184,55 @@ function CanAssembly({ lang }) {
 
   return (
     <div className="can-assembly-section" ref={sectionRef}>
-      <div className="can-assembly-header">
-        <span className="section-label">
-          {lang === 'ar' ? 'تركيبة العلبة' : lang === 'fr' ? 'Anatomie de la boîte' : 'Can Anatomy'}
-        </span>
-        <h2>
-          {lang === 'ar' ? 'مكونات علبة الأيروسول'
-            : lang === 'fr' ? "Composants d'une boîte aérosol"
-            : 'Inside the Aerosol Can'}
-        </h2>
-        <p>
-          {lang === 'ar' ? 'كل علبة أيروسول تتكون من مكونات دقيقة مصممة للعمل معاً بشكل مثالي.'
-            : lang === 'fr' ? 'Chaque boîte aérosol est composée de pièces de précision.'
-            : 'Every aerosol can is built from precision components engineered to work together.'}
-        </p>
-      </div>
-
-      <div className="can-assembly-parts-wrap">
-        {parts.map((part, i) => (
-          <div
-            key={i}
-            className={`ca-part ${visibleParts.includes(i) ? 'visible' : ''}`}
-            style={{ '--i': i }}
-          >
-            <div className="ca-part-img-wrap">
-              <img
-                src={part.img}
-                alt={part.label}
-                onError={e => { e.target.style.display = 'none'; }}
-              />
-            </div>
-            <div className="ca-part-connector">
-              {i < parts.length - 1 && <div className="ca-connector-line" />}
-            </div>
-            <div className="ca-part-label">
-              <span className="ca-part-num">0{i + 1}</span>
-              <span>{part.label}</span>
-            </div>
+      <div className="can-assembly-inner">
+        <div className="can-assembly-text">
+          <span className="section-label">
+            {lang === 'ar' ? 'تركيبة العلبة' : lang === 'fr' ? 'Anatomie de la boîte' : 'Can Anatomy'}
+          </span>
+          <h2>
+            {lang === 'ar' ? 'مكونات علبة الأيروسول'
+              : lang === 'fr' ? 'Composants d\'une boîte aérosol'
+              : 'Inside the Aerosol Can'}
+          </h2>
+          <p>
+            {lang === 'ar' ? 'كل علبة أيروسول تتكون من مكونات دقيقة مصممة للعمل معاً بشكل مثالي لضمان أداء موثوق وآمن.'
+              : lang === 'fr' ? 'Chaque boîte aérosol est composée de pièces de précision conçues pour fonctionner ensemble parfaitement.'
+              : 'Every aerosol can is built from precision components engineered to work together for reliable, safe performance.'}
+          </p>
+          <div className="can-parts-list">
+            {parts.map((part, i) => (
+              <div
+                key={i}
+                className={`can-part-item ${visibleParts.includes(i) ? 'visible' : ''}`}
+                style={{ transitionDelay: `${i * 0.1}s` }}
+              >
+                <div className="can-part-dot" />
+                <span>{part.label}</span>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
+
+        <div className="can-assembly-visual">
+          <img
+            src="images/can_anatomy.webp"
+            alt="Can Anatomy"
+            className={`can-anatomy-img ${visibleParts.length > 0 ? 'visible' : ''}`}
+            onError={e => { e.target.style.display = 'none'; }}
+          />
+          <div className="can-assembly-parts">
+            {parts.map((part, i) => (
+              <div
+                key={i}
+                className={`assembly-part ${visibleParts.includes(i) ? 'visible' : ''}`}
+                style={{ '--delay': `${i * 0.4}s` }}
+              >
+                <div className="assembly-part-line" />
+                <div className="assembly-part-label">{part.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -226,6 +266,7 @@ function ProductDetailsPage({ lang }) {
         </div>
       </div>
 
+      {/* CAN ANATOMY SECTION */}
       <CanAssembly lang={lang} />
 
       <section className="pd-printing">
