@@ -6,16 +6,16 @@ const TEAM = [
   { name: 'Idir Mustapha', role: { en: 'Head of Quality Control', fr: 'Responsable Contrôle Qualité', ar: 'رئيس التحكم في الجودة' } },
   { name: 'Amri Ali', role: { en: 'Head of Production', fr: 'Responsable Production', ar: 'رئيس الإنتاج' } },
   { name: 'Slimanou Karim', role: { en: 'Administrative & Financial Director', fr: 'Directeur Administratif et Financier', ar: 'المدير الإداري والمالي' } },
-  { name: 'Refas Saïd', role: { en: 'Head of Supply', fr: 'Responsable Approvisionnement', ar: 'رئيس التوريد' } },
+  { name: 'Refas Saïd', role: { en: 'Technical Director', fr:'Directeur Technique', ar: 'الرئيس التقني' } },
   { name: 'Harat Safia', role: { en: 'Secretary', fr: 'Secrétaire', ar: 'سكرتير' } },
   { name: 'Belkadi Mohamed', role: { en: 'HRM', fr: 'Ressources Humaines', ar: 'إدارة الموارد البشرية' } },
   { name: 'Henni Mahrez', role: { en: 'Head of Graphic Design & Development', fr: 'Responsable Design & Développement', ar: 'رئيس التصميم والتطوير' } },
   { name: 'Boualem Thameur', role: { en: 'Head of Maintenance', fr: 'Responsable Maintenance', ar: 'رئيس الصيانة' } },
-  { name: 'Benaziz Redouane', role: { en: 'Team Leader', fr: "Chef d'équipe", ar: 'قائد الفريق' } },
-  { name: 'Sekkal Mahieddine', role: { en: 'Team Leader', fr: "Chef d'équipe", ar: 'قائد الفريق' } },
-  { name: 'Nedjari Mohamed Amine', role: { en: 'Team Leader', fr: "Chef d'équipe", ar: 'قائد الفريق' } },
+  { name: 'Benaziz Redouane', role: { en: 'Head of General Control and Supervision', fr: 'Responsable Contrôle Général et Supervision', ar: 'رئيس التحكم العام والرقابة' } },
+  { name: 'Dif Faycel', role: { en: 'Team Leader', fr: "Chef d'équipe", ar: 'قائد الفريق' } },
+  { name: 'Ziani Hicham', role: { en: 'Team Leader', fr: "Chef d'équipe", ar: 'قائد الفريق' } },
   { name: 'Barket Mounir', role: { en: 'Team Leader', fr: "Chef d'équipe", ar: 'قائد الفريق' } },
-];
+  { name: 'Sekkal Mahieddine', role: { en: 'Team Leader', fr: "Chef d'équipe", ar: 'قائد الفريق' } },];
 
 function AboutPage({ setPage, lang }) {
   const [openMission, setOpenMission] = useState(null);
